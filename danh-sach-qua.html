@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Danh sách quà Ba Lan (54 loại · 169 món)</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e5e7eb;
+      --border-strong: #cbd5e1;
+      --ink: #111827;
+      --ink-secondary: #374151;
+      --ink-muted: #4b5563;
+      --accent: #111827;
+      --accent-soft: #f3f4f6;
+      --radius: 14px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    ::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 18px;
+      line-height: 1.55;
+      touch-action: pan-y;
+      -webkit-text-size-adjust: 100%;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-container {
+      min-height: 100vh;
+      min-height: 100dvh;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(88px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Header */
+    .page-header {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 14px;
+    }
+
+    .page-title {
+      margin: 0 0 8px 0;
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .summary-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .summary-item {
+      white-space: nowrap;
+    }
+
+    .summary-item strong {
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--bg);
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 48px 10px 16px;
+      font-size: 17px;
+      font-family: inherit;
+      color: var(--ink);
+      background: var(--bg);
+      border: 2px solid var(--border-strong);
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--ink);
+    }
+
+    .search-input::placeholder {
+      color: #6b7280;
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 4px;
+      min-width: 44px;
+      min-height: 44px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+    }
+
+    .clear-btn.visible {
+      display: flex;
+    }
+
+    .filter-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .filter-label {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      min-height: 44px;
+      padding: 8px 14px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.2;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .filter-pill.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .result-bar {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      padding: 6px 0 2px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Sections & Cards */
+    .sections-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .category-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .section-count {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .gift-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .gift-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      break-inside: avoid;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .gift-thumb {
+      width: 76px;
+      height: 76px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    .card-head-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .title-qty-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .gift-name {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .qty-badge {
+      flex-shrink: 0;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+
+    .meta-chip.audience-nu {
+      background: #fdf2f8;
+      border-color: #fbcfe8;
+      color: #9d174d;
+    }
+
+    .meta-chip.audience-nam {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1e40af;
+    }
+
+    .meta-chip.audience-unisex {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+      color: #166534;
+    }
+
+    .meta-chip.audience-addon {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #92400e;
+    }
+
+    .card-details {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .detail-row {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--ink);
+      text-wrap: pretty;
+    }
+
+    .detail-label {
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .detail-text {
+      color: var(--ink-secondary);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius);
+      font-size: 18px;
+      color: var(--ink-secondary);
+    }
+
+    /* Back to Top FAB */
+    .back-to-top {
+      position: fixed;
+      right: 16px;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 22px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 1000;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    @media (min-width: 640px) {
+      .app-container {
+        padding: 28px 24px 96px;
+      }
+
+      .page-title {
+        font-size: 32px;
+      }
+
+      .section-title {
+        font-size: 24px;
+      }
+
+      .gift-name {
+        font-size: 20px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 14pt;
+      }
+
+      .controls,
+      .back-to-top,
+      .result-bar {
+        display: none !important;
+      }
+
+      .app-container {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .gift-card {
+        border: 1px solid #9ca3af;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app-container">
+    <header class="page-header">
+      <h1 class="page-title">Danh sách quà Ba&nbsp;Lan</h1>
+      <div class="summary-strip" id="summary-strip">
+        <span class="summary-item">Tổng:&nbsp;<strong>169&nbsp;món</strong>&nbsp;(54&nbsp;loại)</span>
+        <span class="summary-item">· Quà&nbsp;chính:&nbsp;<strong>105&nbsp;món</strong></span>
+        <span class="summary-item">· Tặng&nbsp;kèm:&nbsp;<strong>64&nbsp;món</strong></span>
+      </div>
+    </header>
+
+    <section class="controls" aria-label="Bộ lọc tìm kiếm">
+      <div class="search-wrap">
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="Tìm tên quà, hãng, đối tượng..."
+          autocomplete="off"
+          aria-label="Tìm kiếm quà"
+        >
+        <button type="button" id="clear-search" class="clear-btn" aria-label="Xóa tìm kiếm">✕</button>
+      </div>
+
+      <div class="filter-block">
+        <span class="filter-label">Nhóm quà:</span>
+        <div class="pill-row" id="category-pills"></div>
+      </div>
+
+      <div class="filter-block">
+        <span class="filter-label">Đối tượng nhận:</span>
+        <div class="pill-row" id="audience-pills"></div>
+      </div>
+    </section>
+
+    <div class="result-bar" id="result-bar"></div>
+
+    <section class="sections-wrap" id="sections-wrap" aria-live="polite"></section>
+  </main>
+
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Lên đầu trang">↑</button>
+
+  <script>
+    // Khóa thao tác zoom 2 ngón và double-tap trên iOS Safari
+    document.addEventListener('gesturestart', (e) => e.preventDefault());
+    document.addEventListener('dblclick', (e) => e.preventDefault());
+
+    const CATEGORIES = [
+      { key: 'Perfume', label: 'I. Nước hoa — Perfume', shortLabel: 'Nước hoa', useHeading: 'Mùi hương / Đặc điểm' },
+      { key: 'Skincare', label: 'II. Dưỡng da — Skincare', shortLabel: 'Dưỡng da', useHeading: 'Công dụng chính' },
+      { key: 'Powder', label: 'III. Phấn trang điểm — Powder', shortLabel: 'Phấn', useHeading: 'Công dụng chính' },
+      { key: 'Foundation & Concealer', label: 'IV. Kem nền, lót & che khuyết điểm', shortLabel: 'Kem nền', useHeading: 'Công dụng chính' },
+      { key: 'Lipstick', label: 'V. Son môi & son dưỡng — Lipstick', shortLabel: 'Son môi', useHeading: 'Công dụng chính' },
+      { key: 'Chocolate', label: 'VI. Chocolate — Hàng tặng kèm', shortLabel: 'Chocolate', useHeading: 'Hương vị / Đặc điểm' }
+    ];
+
+    const AUDIENCE_FILTERS = [
+      { key: 'all', label: 'Tất cả' },
+      { key: 'nu', label: 'Nữ' },
+      { key: 'nam', label: 'Nam' },
+      { key: 'unisex', label: 'Unisex' },
+      { key: 'older', label: 'Lớn tuổi' },
+      { key: 'kids', label: 'Trẻ em' }
+    ];
+
+    // Toàn bộ 54 loại quà (169 món) khớp 100% với INITIAL_INVENTORY trong index.html
+    const GIFTS = [
+      // I. Nước hoa (27 loại - 51 chai)
+      {
+        id: 21, category: 'Perfume', name: 'Gucci Flora Gorgeous Jasmine EDP', volume: '30ml',
+        total: 1, brand: 'Gucci', country: 'Italy', priceText: '~2M', priceValue: 2000000,
+        groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'],
+        use: 'Hoa nhài trắng ngọt thanh, sang trọng, bám mùi tốt.',
+        forWho: 'Nữ VIP (22–40 tuổi): vợ, người yêu, sếp nữ, chị em ruột.'
+      },
+      {
+        id: 22, category: 'Perfume', name: 'Hugo Boss BOSS Bottled EDT', volume: '30ml',
+        total: 1, brand: 'Hugo Boss', country: 'Germany', priceText: '~1.4M', priceValue: 1400000,
+        groupLabel: 'Nam', groupType: 'nam', tags: ['nam'],
+        use: 'Táo, quế và gỗ đàn hương lịch lãm, chuẩn nam công sở.',
+        forWho: 'Nam VIP (25–45 tuổi): bố, sếp nam, anh em hoặc bạn thân.'
+      },
+      {
+        id: 23, category: 'Perfume', name: 'Calvin Klein Obsession Night For Men EDT', volume: '100ml',
+        total: 1, brand: 'Calvin Klein', country: 'USA', priceText: '~1.1M', priceValue: 1100000,
+        groupLabel: 'Nam', groupType: 'nam', tags: ['nam'],
+        use: 'Hương phương Đông ấm áp, gỗ và vani nam tính, hợp buổi tối.',
+        forWho: 'Nam VIP (25–45 tuổi): sếp, đối tác, người thân nam (chai lớn 100ml sang trọng).'
+      },
+      {
+        id: 24, category: 'Perfume', name: 'Tommy Hilfiger Tommy Girl NOW EDT', volume: '30ml',
+        total: 1, brand: 'Tommy Hilfiger', country: 'USA', priceText: '~900k', priceValue: 900000,
+        groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'],
+        use: 'Cam bergamot và hoa mộc lan tươi trẻ, năng động.',
+        forWho: 'Nữ trẻ (18–30 tuổi): em gái, bạn thân nữ, đồng nghiệp thân.'
+      },
+      {
+        id: 26, category: 'Perfume', name: 'Iceberg Eau de Iceberg Pour Homme EDT', volume: '100ml',
+        total: 1, brand: 'Iceberg', country: 'Italy', priceText: '~850k', priceValue: 850000,
+        groupLabel: 'Nam', groupType: 'nam', tags: ['nam'],
+        use: 'Cam chanh và gỗ thanh mát kiểu Ý, dễ dùng hằng ngày.',
+        forWho: 'Nam (22–40 tuổi): anh em, bạn thân, đồng nghiệp nam.'
+      },
+      {
+        id: 25, category: 'Perfume', name: 'Guess Seductive Homme EDT', volume: '30ml',
+        total: 1, brand: 'Guess', country: 'USA', priceText: '~750k', priceValue: 750000,
+        groupLabel: 'Nam', groupType: 'nam', tags: ['nam'],
+        use: 'Gỗ cay nhẹ, thảo quả cuốn hút và hiện đại.',
+        forWho: 'Nam trẻ (20–35 tuổi): em trai, bạn nam, đồng nghiệp.'
+      },
+      {
+        id: 27, category: 'Perfume', name: 'NOU Oliban EDT Pour Homme', volume: '50ml',
+        total: 1, brand: 'NOU', country: 'Poland', priceText: '~700k', priceValue: 700000,
+        groupLabel: 'Nam', groupType: 'nam', tags: ['nam', 'older'],
+        use: 'Trầm hương (olibanum) và gỗ ấm độc lạ, hiếm gặp tại Việt Nam.',
+        forWho: 'Nam (28–50 tuổi): người chững chạc, thích mùi gỗ trầm ấm.'
+      },
+      {
+        id: 33, category: 'Perfume', name: 'Kylie Minogue Darling EDP', volume: '30ml',
+        total: 1, brand: 'Kylie Minogue', country: 'Australia', priceText: '~650k', priceValue: 650000,
+        groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'],
+        use: 'Hoa lan, chanh dây và vani ngọt dịu, nữ tính.',
+        forWho: 'Nữ (20–35 tuổi): chị em, bạn bè, đồng nghiệp nữ.'
+      },
+      {
+        id: 34, category: 'Perfume', name: 'Kylie Minogue Disco Darling EDP', volume: '30ml',
+        total: 1, brand: 'Kylie Minogue', country: 'Australia', priceText: '~650k', priceValue: 650000,
+        groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'],
+        use: 'Trái cây mọng và hoa cỏ trẻ trung, nổi bật.',
+        forWho: 'Nữ trẻ (18–30 tuổi): người thích mùi tươi tắn, đi chơi hoặc dự tiệc.'
+      },
+      {
+        id: 15, category: 'Perfume', name: 'Sorvella Mountain Woodall EDP', volume: '50ml',
+        total: 2, brand: 'Sorvella', country: 'Poland', priceText: '~600k', priceValue: 600000,
+        groupLabel: 'Nam / Unisex', groupType: 'nam', tags: ['nam', 'unisex'],
+        use: 'Gỗ và gia vị ấm phong cách niche Ba Lan, độ bám tỏa tốt.',
+        forWho: 'Nam hoặc Unisex (25–45 tuổi): anh em, sếp, bạn thích mùi gỗ sang.'
+      },
+      {
+        id: 16, category: 'Perfume', name: 'Elizabeth Arden Green Tea Scent Spray', volume: '30ml',
+        total: 2, brand: 'Elizabeth Arden', country: 'USA', priceText: '~550k', priceValue: 550000,
+        groupLabel: 'Nữ', groupType: 'nu', tags: ['nu', 'older'],
+        use: 'Trà xanh và cam chanh thanh mát, rất nhẹ nhàng và dễ chịu.',
+        forWho: 'Nữ mọi lứa tuổi: mẹ, cô, dì, đồng nghiệp nữ văn phòng.'
+      },
+      {
+        id: 17, category: 'Perfume', name: 'Adidas Champions League Goal EDT', volume: '100ml',
+        total: 2, brand: 'Adidas', country: 'Germany', priceText: '~500k', priceValue: 500000,
+        groupLabel: 'Nam', groupType: 'nam', tags: ['nam'],
+        use: 'Hương thể thao sảng khoái từ cam chanh và hoắc hương.',
+        forWho: 'Nam (16–35 tuổi): em trai, cháu trai, bạn mê bóng đá hoặc thể thao.'
+      },
+      {
+        id: 29, category: 'Perfume', name: "Icône L'adore Eau de Parfum", volume: '100ml',
+        total: 1, brand: 'Icône', country: 'France', priceText: '~480k', priceValue: 480000,
+        groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'],
+        use: "Hoa cỏ thanh lịch dịu nhẹ (phong cách J'adore).",
+        forWho: 'Nữ (25–45 tuổi): chị gái, cô, đồng nghiệp nữ.'
+      },
+      {
+        id: 18, category: 'Perfume', name: 'La Rive Her Choice EDP', volume: '100ml',
+        total: 2, brand: 'La Rive', country: 'Poland', priceText: '~450k', priceValue: 450000,
+        groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'],
+        use: 'Hoa cam và hoa huệ trắng ngọt sang (phong cách My Way).',
+        forWho: 'Nữ (22–40 tuổi): đồng nghiệp nữ, bạn bè, chị em họ.'
+      },
+      {
+        id: 30, category: 'Perfume', name: 'La Rive 315 Prestige For Woman EDP', volume: '100ml',
+        total: 1, brand: 'La Rive', country: 'Poland', priceText: '~450k', priceValue: 450000,
+        groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'],
+        use: 'Hoa hồng, champagne và gỗ ấm quyến rũ.',
+        forWho: 'Nữ (25–40 tuổi): đồng nghiệp, chị em thích mùi sang đi tiệc.'
+      },
+      {
+        id: 31, category: 'Perfume', name: 'The Master Perfumer N°07 Absolute Vanilla', volume: '50ml',
+        total: 1, brand: 'The Master Perfumer', country: 'Netherlands', priceText: '~420k', priceValue: 420000,
+        groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'],
+        use: 'Vani đen ngọt ấm, mềm mại (hàng nội địa Hà Lan).',
+        forWho: 'Nữ (20–35 tuổi): người thích mùi ngọt ấm dùng mùa lạnh.'
+      },
+      {
+        id: 32, category: 'Perfume', name: 'The Master Perfumer N°21 Vibrant Tangerine', volume: '50ml',
+        total: 1, brand: 'The Master Perfumer', country: 'Netherlands', priceText: '~420k', priceValue: 420000,
+        groupLabel: 'Nữ / Unisex', groupType: 'unisex', tags: ['nu', 'unisex'],
+        use: 'Hương quýt chín tươi mát, tràn đầy năng lượng.',
+        forWho: 'Nữ hoặc Unisex (18–35 tuổi): người thích mùi cam chanh thanh nhẹ.'
+      },
+      {
+        id: 11, category: 'Perfume', name: 'Mexx Whenever Wherever For Him EDT', volume: '30ml',
+        total: 4, brand: 'Mexx', country: 'Netherlands', priceText: '~380k', priceValue: 380000,
+        groupLabel: 'Nam', groupType: 'nam', tags: ['nam'],
+        use: 'Bưởi, táo xanh và gỗ tuyết tùng sạch sẽ, dễ dùng đi làm.',
+        forWho: 'Nam (20–38 tuổi): đồng nghiệp nam, bạn bè (rất dễ tặng).'
+      },
+      {
+        id: 13, category: 'Perfume', name: 'Adidas Vibes Smooth Pace EDP', volume: '50ml',
+        total: 7, brand: 'Adidas', country: 'Germany', priceText: '~350k', priceValue: 350000,
+        groupLabel: 'Nam / Unisex', groupType: 'unisex', tags: ['nam', 'unisex'],
+        use: 'Nồng độ EDP mùi hiện đại, êm dịu, thư giãn và năng động.',
+        forWho: 'Nam hoặc Unisex (18–35 tuổi): đồng nghiệp, bạn bè, em trai.'
+      },
+      {
+        id: 28, category: 'Perfume', name: 'Adidas Vibes Wonder Force EDP', volume: '50ml',
+        total: 5, brand: 'Adidas', country: 'Germany', priceText: '~350k', priceValue: 350000,
+        groupLabel: 'Nam / Unisex', groupType: 'unisex', tags: ['nam', 'unisex'],
+        use: 'Nồng độ EDP tươi khỏe, giàu năng lượng, bám mùi ổn.',
+        forWho: 'Nam hoặc Unisex (18–35 tuổi): đồng nghiệp, bạn trẻ năng động.'
+      },
+      {
+        id: 14, category: 'Perfume', name: 'Fiorée Choose Joy EDP', volume: '50ml',
+        total: 3, brand: 'Fiorée', country: 'France', priceText: '~320k', priceValue: 320000,
+        groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'],
+        use: 'Hoa cỏ ngọt nhẹ, vui tươi, phù hợp dùng hằng ngày.',
+        forWho: 'Nữ (18–35 tuổi): đồng nghiệp nữ, quà xã giao lịch sự.'
+      },
+      {
+        id: 50, category: 'Perfume', name: 'BI·ES Blossom Jasmine EDP', volume: '100ml',
+        total: 1, brand: 'BI·ES', country: 'Poland', priceText: '~320k', priceValue: 320000,
+        groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'],
+        use: 'Hoa nhài ngọt dịu, nữ tính, chai lớn 100ml bắt mắt.',
+        forWho: 'Nữ (20–40 tuổi): chị em, đồng nghiệp nữ.'
+      },
+      {
+        id: 51, category: 'Perfume', name: 'BI·ES Blossom Hills EDP', volume: '100ml',
+        total: 1, brand: 'BI·ES', country: 'Poland', priceText: '~320k', priceValue: 320000,
+        groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'],
+        use: 'Hoa cỏ trái cây thanh mát, dễ dùng hằng ngày.',
+        forWho: 'Nữ (20–40 tuổi): chị em, đồng nghiệp nữ.'
+      },
+      {
+        id: 19, category: 'Perfume', name: 'NG Aqua Di NG EDT Pour Homme', volume: '100ml',
+        total: 2, brand: 'NG Perfumes', country: 'Netherlands', priceText: '~300k', priceValue: 300000,
+        groupLabel: 'Nam', groupType: 'nam', tags: ['nam'],
+        use: 'Hương biển và cam chanh mát mẻ (phong cách Acqua di Giò).',
+        forWho: 'Nam (20–40 tuổi): đồng nghiệp, bạn bè, anh em.'
+      },
+      {
+        id: 20, category: 'Perfume', name: 'NG Dominatio For Men EDT', volume: '100ml',
+        total: 2, brand: 'NG Perfumes', country: 'Netherlands', priceText: '~300k', priceValue: 300000,
+        groupLabel: 'Nam', groupType: 'nam', tags: ['nam'],
+        use: 'Gỗ và gia vị mạnh mẽ, nam tính.',
+        forWho: 'Nam (22–42 tuổi): đồng nghiệp, anh em, bạn nam.'
+      },
+      {
+        id: 12, category: 'Perfume', name: 'Kruidvat XD Oud Wood & Pepper EDT', volume: '50ml',
+        total: 4, brand: 'Kruidvat', country: 'Netherlands', priceText: '~250k', priceValue: 250000,
+        groupLabel: 'Nam / Unisex', groupType: 'nam', tags: ['nam', 'unisex'],
+        use: 'Gỗ trầm và tiêu cay ấm, chững chạc.',
+        forWho: 'Nam hoặc Unisex (25–45 tuổi): đồng nghiệp nam, quà tặng số đông.'
+      },
+      {
+        id: 35, category: 'Perfume', name: 'Kruidvat CM Citrus & Bergamot EDT', volume: '50ml',
+        total: 1, brand: 'Kruidvat', country: 'Netherlands', priceText: '~250k', priceValue: 250000,
+        groupLabel: 'Unisex', groupType: 'unisex', tags: ['unisex', 'nam', 'nu'],
+        use: 'Cam chanh và bergamot tươi sạch, nhẹ nhàng.',
+        forWho: 'Unisex (18–40 tuổi): cả nam và nữ đều dùng được hằng ngày.'
+      },
+
+      // II. Dưỡng da (7 loại - 16 món)
+      {
+        id: 48, category: 'Skincare', name: 'mesoBOOST Collagen Forte Serum', volume: '30ml',
+        total: 1, brand: 'mesoBOOST', country: 'Poland', priceText: '~650k', priceValue: 650000,
+        groupLabel: 'Nữ', groupType: 'nu', tags: ['nu', 'older'],
+        use: 'Serum collagen đậm đặc giúp săn chắc da, cấp ẩm sâu và giảm nếp nhăn.',
+        forWho: 'Nữ (30–55 tuổi): mẹ, chị gái, sếp nữ (chống lão hóa cao cấp).'
+      },
+      {
+        id: 53, category: 'Skincare', name: 'Tołpa Ideal Age Filler Serum', volume: '30ml',
+        total: 3, brand: 'Tołpa', country: 'Poland', priceText: '~420k', priceValue: 420000,
+        groupLabel: 'Nữ', groupType: 'nu', tags: ['nu', 'older'],
+        use: 'Serum làm đầy rãnh nhăn, tăng độ đàn hồi và giúp bề mặt da mịn màng.',
+        forWho: 'Nữ (30–55 tuổi): mẹ, cô, chị em, đồng nghiệp nữ.'
+      },
+      {
+        id: 46, category: 'Skincare', name: "L'Oréal Age Expert 60+ Anti-Aging Day Cream", volume: '50ml',
+        total: 2, brand: "L'Oréal", country: 'France', priceText: '~350k', priceValue: 350000,
+        groupLabel: 'Nữ lớn tuổi', groupType: 'nu', tags: ['nu', 'older'],
+        use: 'Kem dưỡng ban ngày chuyên sâu chống lão hóa và nuôi dưỡng làn da tuổi 60+.',
+        forWho: 'Phụ nữ lớn tuổi (55–60+ tuổi): mẹ, bà, cô, bác gái.'
+      },
+      {
+        id: 52, category: 'Skincare', name: 'Bioderma Photoderm Stick SPF 50+', volume: '8g',
+        total: 5, brand: 'Bioderma', country: 'France', priceText: '~350k', priceValue: 350000,
+        groupLabel: 'Unisex', groupType: 'unisex', tags: ['unisex', 'nam', 'nu', 'kids'],
+        use: 'Thanh lăn chống nắng SPF 50+ cho vùng nhạy cảm (mặt, môi, quanh mắt, sẹo), nhỏ gọn tiện mang.',
+        forWho: 'Unisex mọi lứa tuổi (kể cả nam, trẻ nhỏ, người hay ra nắng) — cực kỳ dễ tặng.'
+      },
+      {
+        id: 47, category: 'Skincare', name: 'Solverx Age.Reset Ceramide Sleeping Mask', volume: '50ml',
+        total: 2, brand: 'Solverx', country: 'Poland', priceText: '~280k', priceValue: 280000,
+        groupLabel: 'Nữ / Unisex', groupType: 'unisex', tags: ['nu', 'unisex', 'older'],
+        use: 'Mặt nạ ngủ chứa Ceramide phục hồi hàng rào bảo vệ da và dưỡng ẩm ban đêm.',
+        forWho: 'Nữ hoặc Unisex (25–50 tuổi): người da khô, hay thức khuya.'
+      },
+      {
+        id: 49, category: 'Skincare', name: 'Nacomi Rich & Comfy Avocado Calming Cream', volume: '50ml',
+        total: 1, brand: 'Nacomi', country: 'Poland', priceText: '~220k', priceValue: 220000,
+        groupLabel: 'Nữ / Unisex', groupType: 'unisex', tags: ['nu', 'unisex'],
+        use: 'Kem dưỡng chiết xuất bơ giúp làm dịu, cấp ẩm sâu và giảm khô kích ứng.',
+        forWho: 'Nữ hoặc Unisex (18–40 tuổi): người có làn da khô hoặc nhạy cảm.'
+      },
+      {
+        id: 54, category: 'Skincare', name: "amo'ya Wyciszenie Body Massage Oil", volume: '100ml',
+        total: 2, brand: "amo'ya", country: 'Poland', priceText: '~220k', priceValue: 220000,
+        groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'],
+        use: 'Dầu massage toàn thân dưỡng mềm mịn da, hương thơm thư giãn giúp giảm căng thẳng.',
+        forWho: 'Nữ (22–50 tuổi): vợ, chị em, bạn nữ thích chăm sóc cơ thể.'
+      },
+
+      // III. Phấn trang điểm (4 loại - 12 hộp)
+      {
+        id: 42, category: 'Powder', name: 'Paese Powder Mist Illuminating Loose Powder', volume: '10g',
+        total: 2, brand: 'Paese', country: 'Poland', priceText: '~420k', priceValue: 420000,
+        groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'],
+        use: 'Phấn phủ bột mịn bắt sáng nhẹ, kiềm dầu và làm mờ lỗ chân lông.',
+        forWho: 'Nữ (20–40 tuổi) hay trang điểm, thích lớp nền căng mịn tự nhiên.'
+      },
+      {
+        id: 40, category: 'Powder', name: 'Paese Nanorevit Glow Duo Highlighter', volume: '8g',
+        total: 3, brand: 'Paese', country: 'Poland', priceText: '~360k', priceValue: 360000,
+        groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'],
+        use: 'Phấn bắt sáng 2 ô giúp gương mặt rạng rỡ, có tinh chất hạt lý chua dưỡng da.',
+        forWho: 'Nữ (18–35 tuổi) thích trang điểm rạng rỡ, đi tiệc.'
+      },
+      {
+        id: 41, category: 'Powder', name: 'Paese Nanorevit Contour Duo Powder', volume: '8g',
+        total: 2, brand: 'Paese', country: 'Poland', priceText: '~360k', priceValue: 360000,
+        groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'],
+        use: 'Phấn tạo khối 2 ô giúp định hình sống mũi và gương mặt thon gọn.',
+        forWho: 'Nữ (20–35 tuổi) hay trang điểm chỉn chu.'
+      },
+      {
+        id: 39, category: 'Powder', name: 'Paese Nanorevit Covering Compact Powder', volume: '9g',
+        total: 5, brand: 'Paese', country: 'Poland', priceText: '~280k', priceValue: 280000,
+        groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'],
+        use: 'Phấn phủ nén che phủ tốt, đều màu da, tiện bỏ túi dặm lại.',
+        forWho: 'Nữ (20–45 tuổi): đồng nghiệp nữ công sở, chị em (rất dễ tặng).'
+      },
+
+      // IV. Kem nền, lót & che khuyết điểm (3 loại - 13 món)
+      {
+        id: 37, category: 'Foundation & Concealer', name: "L'Oréal Skin Ink Foundation & Concealer", volume: '30ml',
+        total: 3, brand: "L'Oréal", country: 'France', priceText: '~380k', priceValue: 380000,
+        groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'],
+        use: 'Kem nền kiêm che khuyết điểm 2 trong 1, chất mỏng nhẹ và bám lâu.',
+        forWho: 'Nữ (20–38 tuổi): chị em, đồng nghiệp nữ thích trang điểm nhanh gọn.'
+      },
+      {
+        id: 38, category: 'Foundation & Concealer', name: 'Paese Illuminating Makeup Base Primer', volume: '30ml',
+        total: 2, brand: 'Paese', country: 'Poland', priceText: '~290k', priceValue: 290000,
+        groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'],
+        use: 'Kem lót bắt sáng giúp lớp trang điểm mịn màng và bền màu hơn.',
+        forWho: 'Nữ (20–40 tuổi) thường xuyên trang điểm.'
+      },
+      {
+        id: 36, category: 'Foundation & Concealer', name: 'Paese Nanorevit Brightening Concealer Stick', volume: '4g',
+        total: 8, brand: 'Paese', country: 'Poland', priceText: '~220k', priceValue: 220000,
+        groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'],
+        use: 'Thỏi che khuyết điểm và làm sáng quầng thâm mắt, có thành phần dưỡng ẩm.',
+        forWho: 'Nữ (18–40 tuổi): đồng nghiệp nữ, bạn bè (dễ tặng số đông).'
+      },
+
+      // V. Son môi & son dưỡng (3 loại - 13 món)
+      {
+        id: 43, category: 'Lipstick', name: 'Maybelline Superstay Teddy Tint Liquid Lipstick', volume: '5ml',
+        total: 10, brand: 'Maybelline', country: 'USA', priceText: '~260k', priceValue: 260000,
+        groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'],
+        use: 'Son kem lì mịn nhẹ môi, lâu trôi, dòng son rất được ưa chuộng.',
+        forWho: 'Nữ trẻ (18–35 tuổi): em gái, bạn nữ, đồng nghiệp nữ (quà dễ tặng nhất).'
+      },
+      {
+        id: 44, category: 'Lipstick', name: 'Försvarets Hudsalva Swedish Military Salve', volume: '23ml / 9g',
+        total: 2, brand: 'Försvarets', country: 'Sweden', priceText: '~170k', priceValue: 170000,
+        groupLabel: 'Unisex', groupType: 'unisex', tags: ['unisex', 'nam', 'nu', 'kids', 'older'],
+        use: 'Sáp dưỡng đa năng chuẩn quân đội Thụy Điển: chống khô nứt môi, tay và gót chân rất hiệu quả.',
+        forWho: 'Unisex mọi lứa tuổi (nam, nữ, trẻ em) — độc lạ, rất thiết thực mùa hanh khô.'
+      },
+      {
+        id: 45, category: 'Lipstick', name: 'Apoliva Cerat Unscented Lip Balm', volume: '4.5g',
+        total: 1, brand: 'Apoliva', country: 'Sweden', priceText: '~110k', priceValue: 110000,
+        groupLabel: 'Unisex', groupType: 'unisex', tags: ['unisex', 'nam', 'nu', 'older'],
+        use: 'Son dưỡng môi không mùi lành tính (bán tại hiệu thuốc Thụy Điển), trị nứt nẻ môi.',
+        forWho: 'Unisex — đặc biệt hợp nam giới hoặc người nhạy cảm với mùi hương.'
+      },
+
+      // VI. Chocolate — Hàng tặng kèm (10 loại - 64 món)
+      {
+        id: 2, category: 'Chocolate', name: "Hershey's Cookies 'N' Creme Caramel", volume: '90g',
+        total: 12, brand: "Hershey's", country: 'USA', priceText: '~110k', priceValue: 110000,
+        groupLabel: 'Tặng kèm', groupType: 'addon', tags: ['unisex', 'nu', 'kids'],
+        use: 'Socola trắng bánh quy giòn vị caramel muối thơm béo.',
+        forWho: 'Trẻ em, giới trẻ, nữ giới hoặc dùng làm quà kèm hạng đẹp.'
+      },
+      {
+        id: 5, category: 'Chocolate', name: 'KitKat Milk Chocolate Large Bar', volume: '120g',
+        total: 3, brand: 'KitKat', country: 'Poland / UK', priceText: '~95k', priceValue: 95000,
+        groupLabel: 'Tặng kèm', groupType: 'addon', tags: ['unisex', 'kids'],
+        use: 'Thanh lớn bánh xốp giòn phủ socola sữa thơm ngon.',
+        forWho: 'Trẻ em, gia đình, đồng nghiệp.'
+      },
+      {
+        id: 6, category: 'Chocolate', name: 'KitKat Formula 1 Limited Edition', volume: '29g',
+        total: 3, brand: 'KitKat', country: 'Poland / UK', priceText: '~90k', priceValue: 90000,
+        groupLabel: 'Tặng kèm', groupType: 'addon', tags: ['unisex', 'nam', 'kids'],
+        use: 'Phiên bản giới hạn tạo hình xe đua F1 độc lạ, bắt mắt.',
+        forWho: 'Bé trai, cháu nhỏ hoặc người thích xe và đua xe F1.'
+      },
+      {
+        id: 9, category: 'Chocolate', name: 'Meltie Raspberry Matcha Chocolate', volume: '100g',
+        total: 2, brand: 'Meltie', country: 'Poland', priceText: '~75k', priceValue: 75000,
+        groupLabel: 'Tặng kèm', groupType: 'addon', tags: ['unisex', 'nu'],
+        use: 'Socola vị trà xanh matcha và quả mâm xôi lạ miệng.',
+        forWho: 'Nữ giới, bạn trẻ thích hương vị độc đáo.'
+      },
+      {
+        id: 10, category: 'Chocolate', name: 'Delica Dore Ube Coconut Chocolate', volume: '100g',
+        total: 2, brand: 'Delica Dore', country: 'Poland', priceText: '~75k', priceValue: 75000,
+        groupLabel: 'Tặng kèm', groupType: 'addon', tags: ['unisex', 'nu'],
+        use: 'Socola vị khoai môn tím và dừa béo thơm lạ vị.',
+        forWho: 'Nữ giới, bạn trẻ thích trải nghiệm vị mới.'
+      },
+      {
+        id: 3, category: 'Chocolate', name: 'Meltie White Coconut Chocolate', volume: '100g',
+        total: 5, brand: 'Meltie', country: 'Poland', priceText: '~65k', priceValue: 65000,
+        groupLabel: 'Tặng kèm', groupType: 'addon', tags: ['unisex', 'nu', 'kids'],
+        use: 'Socola trắng béo thơm vị dừa.',
+        forWho: 'Nữ giới, trẻ nhỏ và người thích vị ngọt béo.'
+      },
+      {
+        id: 4, category: 'Chocolate', name: 'Meltie White Cocoa Crisps Chocolate', volume: '100g',
+        total: 5, brand: 'Meltie', country: 'Poland', priceText: '~65k', priceValue: 65000,
+        groupLabel: 'Tặng kèm', groupType: 'addon', tags: ['unisex', 'kids'],
+        use: 'Socola trắng trộn cốm cacao giòn vui miệng.',
+        forWho: 'Trẻ em, bạn trẻ, đồng nghiệp.'
+      },
+      {
+        id: 8, category: 'Chocolate', name: 'Biedronka White Coconut Chocolate', volume: '100g',
+        total: 2, brand: 'Biedronka', country: 'Poland', priceText: '~55k', priceValue: 55000,
+        groupLabel: 'Tặng kèm', groupType: 'addon', tags: ['unisex', 'kids'],
+        use: 'Socola trắng dừa ngọt dịu kiểu Bỉ.',
+        forWho: 'Trẻ em, đồng nghiệp, người thích vị ngọt dịu.'
+      },
+      {
+        id: 7, category: 'Chocolate', name: 'Biedronka Milk Chocolate Mleczna', volume: '100g',
+        total: 2, brand: 'Biedronka', country: 'Poland', priceText: '~50k', priceValue: 50000,
+        groupLabel: 'Tặng kèm', groupType: 'addon', tags: ['unisex', 'kids'],
+        use: 'Socola sữa truyền thống dễ ăn nhất.',
+        forWho: 'Mọi lứa tuổi, đặc biệt là trẻ nhỏ.'
+      },
+      {
+        id: 1, category: 'Chocolate', name: 'Biedronka 50% Dark Chocolate', volume: '100g',
+        total: 28, brand: 'Biedronka', country: 'Poland', priceText: '~48k', priceValue: 48000,
+        groupLabel: 'Tặng kèm', groupType: 'addon', tags: ['unisex', 'nam', 'older'],
+        use: 'Socola đen 50% cacao ít ngọt, tốt cho sức khỏe.',
+        forWho: 'Người lớn, trung niên, nam giới — lý tưởng để kèm theo mỗi phần quà chính.'
+      }
+    ];
+
+    const COMPOUND_WORDS = [
+      'nước hoa', 'Nước hoa', 'dưỡng da', 'Dưỡng da', 'son môi', 'Son môi',
+      'son dưỡng', 'Son dưỡng', 'chống nắng', 'Chống nắng', 'tặng kèm', 'Tặng kèm',
+      'đồng nghiệp', 'Đồng nghiệp', 'trẻ em', 'Trẻ em', 'trẻ nhỏ', 'Trẻ nhỏ',
+      'nam giới', 'Nam giới', 'nữ giới', 'Nữ giới', 'hằng ngày', 'Hằng ngày',
+      'lão hóa', 'Lão hóa', 'trang điểm', 'Trang điểm', 'khuyết điểm', 'Khuyết điểm',
+      'người lớn', 'Người lớn', 'lớn tuổi', 'Lớn tuổi', 'bạn bè', 'Bạn bè',
+      'anh em', 'Anh em', 'chị em', 'Chị em', 'sức khỏe', 'Sức khỏe',
+      'lứa tuổi', 'Lứa tuổi', 'công sở', 'Công sở', 'buổi tối', 'Buổi tối',
+      'tự nhiên', 'Tự nhiên', 'nhạy cảm', 'Nhạy cảm', 'Ba Lan', 'Thụy Điển',
+      'Việt Nam', 'Hà Lan', 'xe đua', 'Xe đua', 'bắt sáng', 'Bắt sáng'
+    ];
+
+    // Chống rớt 1 chữ (widow) và chống tách đôi từ ghép tiếng Việt
+    function preventWidow(text) {
+      let result = String(text || '').trim();
+      for (const word of COMPOUND_WORDS) {
+        if (result.includes(word)) {
+          result = result.split(word).join(word.replace(/ /g, '\u00A0'));
+        }
+      }
+      const lastSpace = result.lastIndexOf(' ');
+      if (lastSpace > 0) {
+        result = result.slice(0, lastSpace) + '\u00A0' + result.slice(lastSpace + 1);
+      }
+      return result;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    let activeCategory = 'all';
+    let activeAudience = 'all';
+    let searchQuery = '';
+
+    const searchInput = document.getElementById('search-input');
+    const clearSearchBtn = document.getElementById('clear-search');
+    const categoryPillsEl = document.getElementById('category-pills');
+    const audiencePillsEl = document.getElementById('audience-pills');
+    const resultBarEl = document.getElementById('result-bar');
+    const sectionsWrapEl = document.getElementById('sections-wrap');
+    const backToTopBtn = document.getElementById('back-to-top');
+
+    function renderFilterPills() {
+      const totalItems = GIFTS.reduce((sum, g) => sum + g.total, 0);
+      let catHtml = `<button type="button" class="filter-pill ${activeCategory === 'all' ? 'active' : ''}" data-cat="all">Tất cả (${totalItems})</button>`;
+      for (const cat of CATEGORIES) {
+        const count = GIFTS.filter(g => g.category === cat.key).reduce((sum, g) => sum + g.total, 0);
+        catHtml += `<button type="button" class="filter-pill ${activeCategory === cat.key ? 'active' : ''}" data-cat="${escapeHtml(cat.key)}">${escapeHtml(cat.shortLabel)} (${count})</button>`;
+      }
+      categoryPillsEl.innerHTML = catHtml;
+
+      let audHtml = '';
+      for (const aud of AUDIENCE_FILTERS) {
+        audHtml += `<button type="button" class="filter-pill ${activeAudience === aud.key ? 'active' : ''}" data-aud="${escapeHtml(aud.key)}">${escapeHtml(aud.label)}</button>`;
+      }
+      audiencePillsEl.innerHTML = audHtml;
+    }
+
+    function matchesFilters(item) {
+      if (activeCategory !== 'all' && item.category !== activeCategory) {
+        return false;
+      }
+      if (activeAudience !== 'all' && !item.tags.includes(activeAudience)) {
+        return false;
+      }
+      if (searchQuery) {
+        const haystack = [
+          item.id,
+          item.name,
+          item.brand,
+          item.country,
+          item.volume,
+          item.priceText,
+          item.groupLabel,
+          item.use,
+          item.forWho
+        ].join(' ').toLowerCase();
+        if (!haystack.includes(searchQuery)) {
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function renderGifts() {
+      const matched = GIFTS.filter(matchesFilters);
+      const matchedQty = matched.reduce((sum, g) => sum + g.total, 0);
+
+      resultBarEl.textContent = `Đang hiển thị: ${matched.length} loại (${matchedQty} món)`;
+
+      if (matched.length === 0) {
+        sectionsWrapEl.innerHTML = `<div class="empty-state">${escapeHtml(preventWidow('Không tìm thấy món quà phù hợp với bộ lọc hiện tại.'))}</div>`;
+        return;
+      }
+
+      let html = '';
+      for (const cat of CATEGORIES) {
+        const items = matched.filter(g => g.category === cat.key);
+        if (items.length === 0) continue;
+
+        const catQty = items.reduce((sum, g) => sum + g.total, 0);
+        html += `<article class="category-section">`;
+        html += `
+          <div class="section-header">
+            <h2 class="section-title">${escapeHtml(cat.label)}</h2>
+            <span class="section-count">${items.length}&nbsp;loại · ${catQty}&nbsp;món</span>
+          </div>
+          <div class="gift-list">
+        `;
+
+        for (const item of items) {
+          const audienceClass = 'audience-' + item.groupType;
+          const displayTitle = `${item.name} (${item.volume})`;
+          html += `
+            <div class="gift-card">
+              <div class="card-top">
+                <img
+                  class="gift-thumb"
+                  src="assets/item_${item.id}.jpg"
+                  alt="${escapeHtml(item.name)}"
+                  loading="lazy"
+                  onerror="this.style.display='none'"
+                >
+                <div class="card-head-main">
+                  <div class="title-qty-row">
+                    <h3 class="gift-name">${escapeHtml(preventWidow(displayTitle))}</h3>
+                    <span class="qty-badge">SL:&nbsp;${item.total}</span>
+                  </div>
+                  <div class="meta-row">
+                    <span class="meta-chip">#${item.id}</span>
+                    <span class="meta-chip">${escapeHtml(item.brand)}&nbsp;·&nbsp;${escapeHtml(item.country)}</span>
+                    <span class="meta-chip">${escapeHtml(item.priceText)}</span>
+                    <span class="meta-chip ${audienceClass}">${escapeHtml(item.groupLabel)}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="card-details">
+                <p class="detail-row">
+                  <span class="detail-label">${escapeHtml(cat.useHeading)}:&nbsp;</span>
+                  <span class="detail-text">${escapeHtml(preventWidow(item.use))}</span>
+                </p>
+                <p class="detail-row">
+                  <span class="detail-label">Nên tặng cho:&nbsp;</span>
+                  <span class="detail-text">${escapeHtml(preventWidow(item.forWho))}</span>
+                </p>
+              </div>
+            </div>
+          `;
+        }
+
+        html += `</div></article>`;
+      }
+
+      sectionsWrapEl.innerHTML = html;
+    }
+
+    categoryPillsEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-cat]');
+      if (!btn) return;
+      activeCategory = btn.getAttribute('data-cat');
+      renderFilterPills();
+      renderGifts();
+    });
+
+    audiencePillsEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-aud]');
+      if (!btn) return;
+      activeAudience = btn.getAttribute('data-aud');
+      renderFilterPills();
+      renderGifts();
+    });
+
+    searchInput.addEventListener('input', () => {
+      searchQuery = searchInput.value.trim().toLowerCase();
+      clearSearchBtn.classList.toggle('visible', searchInput.value.length > 0);
+      renderGifts();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      searchQuery = '';
+      clearSearchBtn.classList.remove('visible');
+      renderGifts();
+      searchInput.focus();
+    });
+
+    window.addEventListener('scroll', () => {
+      backToTopBtn.classList.toggle('visible', window.scrollY > 300);
+    }, { passive: true });
+
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    renderFilterPills();
+    renderGifts();
+  </script>
+</body>
+</html>
