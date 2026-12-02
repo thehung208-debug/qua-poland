@@ -897,10 +897,11 @@
 
     function renderStockItemCard(item, { assigned = 0, recList = [] } = {}) {
       const remain = Math.max(0, item.total - assigned);
+      const isUsedUp = remain === 0;
       const percent = item.total > 0 ? Math.min(100, Math.round((assigned / item.total) * 100)) : 0;
 
       let remainBadge = 'bg-sage-100 text-sage-800 border-sage-300';
-      if (remain === 0) remainBadge = 'bg-stone-200 text-stone-600 border-stone-300';
+      if (isUsedUp) remainBadge = 'bg-stone-200 text-stone-600 border-stone-300';
       else if (remain <= 1) remainBadge = 'bg-tomato-light text-tomato border-tomato/30';
 
       const guide = GIFT_GUIDES[item.id];
@@ -937,24 +938,46 @@
         ? `<span class="px-2.5 py-0.5 rounded-lg border text-sm font-extrabold whitespace-nowrap ${audienceClass}">${escapeHtmlText(guide.groupLabel)}</span>`
         : '';
 
+      const cardClasses = isUsedUp
+        ? 'relative overflow-hidden bg-stone-50 border-2 border-stone-300 rounded-2xl p-3.5 sm:p-4 shadow-xs space-y-3 opacity-75'
+        : 'bg-white border-2 border-offwhite-border rounded-2xl p-3.5 sm:p-4 shadow-xs space-y-3';
+      const cardSlash = isUsedUp
+        ? '<svg class="pointer-events-none absolute inset-0 w-full h-full z-10" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="100" x2="100" y2="0" stroke="#E8412C" stroke-width="2" stroke-opacity="0.45" vector-effect="non-scaling-stroke"/></svg>'
+        : '';
+      const thumbSlash = isUsedUp
+        ? '<svg class="pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 100 100" aria-hidden="true"><line x1="8" y1="92" x2="92" y2="8" stroke="#E8412C" stroke-width="3.5" stroke-linecap="round" stroke-opacity="0.85" vector-effect="non-scaling-stroke"/></svg>'
+        : '';
+      const imgClasses = isUsedUp
+        ? 'w-20 h-20 sm:w-24 sm:h-24 object-contain rounded-2xl border border-stone-300 p-1 bg-stone-100 shadow-2xs grayscale opacity-60'
+        : 'w-20 h-20 sm:w-24 sm:h-24 object-contain rounded-2xl border border-offwhite-border p-1 bg-white shadow-2xs';
+      const brandClasses = isUsedUp
+        ? 'font-black text-lg sm:text-xl leading-tight line-through decoration-tomato/75 decoration-2 text-stone-500'
+        : 'font-black text-lg sm:text-xl text-sage-900 leading-tight';
+      const variantClasses = isUsedUp
+        ? 'text-base font-bold leading-snug mt-0.5 text-balance line-through decoration-tomato/75 decoration-2 text-stone-500'
+        : 'text-base font-bold text-sage-800 leading-snug mt-0.5 text-balance';
+      const stockText = isUsedUp ? `0/${item.total} · Hết` : `${remain}/${item.total} left`;
+
       return `
-        <div class="bg-white border-2 border-offwhite-border rounded-2xl p-3.5 sm:p-4 shadow-xs space-y-3">
+        <div class="${cardClasses}">
+          ${cardSlash}
           <div class="flex items-start gap-3.5">
-            <div class="shrink-0">
-              <img src="${item.image}" alt="${escapeHtml(item.name)}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%239CAF88%22 stroke-width=%222%22><rect x=%223%22 y=%228%22 width=%2218%22 height=%224%22 rx=%221%22/><path d=%22M12 8v13%22/><path d=%22M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7%22/></svg>'" class="w-20 h-20 sm:w-24 sm:h-24 object-contain rounded-2xl border border-offwhite-border p-1 bg-white shadow-2xs">
+            <div class="shrink-0 relative rounded-2xl overflow-hidden">
+              <img src="${item.image}" alt="${escapeHtml(item.name)}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%239CAF88%22 stroke-width=%222%22><rect x=%223%22 y=%228%22 width=%2218%22 height=%224%22 rx=%221%22/><path d=%22M12 8v13%22/><path d=%22M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7%22/></svg>'" class="${imgClasses}">
+              ${thumbSlash}
             </div>
 
             <div class="flex-1 min-w-0">
               <div class="flex items-baseline flex-wrap gap-x-1.5 gap-y-0.5">
-                <span class="font-black text-lg sm:text-xl text-sage-900 leading-tight">${escapeHtmlText(item.brand || 'Item')}</span>
+                <span class="${brandClasses}">${escapeHtmlText(item.brand || 'Item')}</span>
                 ${item.country ? `<span class="text-sm text-sage-700 font-bold whitespace-nowrap">(${escapeHtmlText(item.country)})</span>` : ''}
               </div>
-              <div class="text-base font-bold text-sage-800 leading-snug mt-0.5 text-balance">${escapeHtmlText(preventWidow(displayVariant))}</div>
+              <div class="${variantClasses}">${escapeHtmlText(preventWidow(displayVariant))}</div>
 
               <div class="flex flex-wrap items-center gap-1.5 mt-2">
                 <span class="px-2.5 py-0.5 rounded-lg border border-offwhite-border text-sm font-bold bg-offwhite text-sage-800 whitespace-nowrap">${escapeHtmlText(item.volume)}</span>
                 <span class="px-2.5 py-0.5 rounded-lg border border-sage-300 text-sm font-black bg-sage-100 text-sage-900 whitespace-nowrap">${escapeHtmlText(item.priceText)}</span>
-                <span class="px-2.5 py-0.5 rounded-lg border text-sm font-extrabold whitespace-nowrap ${remainBadge}">${remain}/${item.total} left</span>
+                <span class="px-2.5 py-0.5 rounded-lg border text-sm font-extrabold whitespace-nowrap ${remainBadge}">${stockText}</span>
                 ${audienceChip}
               </div>
             </div>
@@ -985,10 +1008,6 @@
       const catName = currentCategoryModalName;
       if (!catName) return;
 
-      const allItems = inventory
-        .filter(i => i.category === catName)
-        .sort((a, b) => (b.priceValue || 0) - (a.priceValue || 0));
-
       const assignedMap = {};
       const assignedRecipientsMap = {};
       recipients.forEach(r => {
@@ -1000,6 +1019,15 @@
           assignedRecipientsMap[gId].push(`${r.name} (${qty})`);
         });
       });
+
+      const allItems = inventory
+        .filter(i => i.category === catName)
+        .sort((a, b) => {
+          const inStockA = (a.total - (assignedMap[a.id] || 0)) > 0 ? 1 : 0;
+          const inStockB = (b.total - (assignedMap[b.id] || 0)) > 0 ? 1 : 0;
+          if (inStockA !== inStockB) return inStockB - inStockA;
+          return (b.priceValue || 0) - (a.priceValue || 0);
+        });
 
       // Render các chip lọc đối tượng nếu nhóm quà có từ 2 nhóm đối tượng trở lên
       const filterBar = document.getElementById('cat-modal-filters');
@@ -1291,6 +1319,9 @@
       items.sort((a, b) => {
         const catDiff = SORTED_CATEGORY_NAMES.indexOf(a.category) - SORTED_CATEGORY_NAMES.indexOf(b.category);
         if (catDiff !== 0) return catDiff;
+        const inStockA = (a.total - (assignedMap[a.id] || 0)) > 0 ? 1 : 0;
+        const inStockB = (b.total - (assignedMap[b.id] || 0)) > 0 ? 1 : 0;
+        if (inStockA !== inStockB) return inStockB - inStockA;
         return (b.priceValue || 0) - (a.priceValue || 0);
       });
 
@@ -1448,19 +1479,17 @@
       let items = inventory.filter(i => i.category === catName);
 
       // QUY TẮC SẮP XẾP:
-      // - Sản phẩm còn tồn kho (remain > 0) hoặc đang chọn cho người này lên trước (xếp theo giá cao đến thấp)
-      // - Sản phẩm đã hết sạch bởi người khác xuống dưới cùng
+      // - Sản phẩm còn tồn kho (remain > 0) lên trước (xếp theo giá cao đến thấp)
+      // - Sản phẩm đã chọn hết sạch (remain === 0) xuống dưới cùng (xếp theo giá cao đến thấp)
       items.sort((a, b) => {
         const remainA = Math.max(0, a.total - (assignedMap[a.id] || 0));
         const remainB = Math.max(0, b.total - (assignedMap[b.id] || 0));
-        const selA = selectedMap[a.id] || 0;
-        const selB = selectedMap[b.id] || 0;
 
-        const activeA = (remainA > 0 || selA > 0) ? 1 : 0;
-        const activeB = (remainB > 0 || selB > 0) ? 1 : 0;
+        const inStockA = remainA > 0 ? 1 : 0;
+        const inStockB = remainB > 0 ? 1 : 0;
 
-        if (activeA !== activeB) {
-          return activeB - activeA;
+        if (inStockA !== inStockB) {
+          return inStockB - inStockA;
         }
         return (b.priceValue || 0) - (a.priceValue || 0);
       });
@@ -1484,10 +1513,21 @@
         if (selectedQty > 0 && !isUsedUp) {
           cardStyle = 'cursor-pointer bg-sage-50 border-2 border-sage-600 shadow-xs btn-bounce active:scale-95';
         } else if (selectedQty > 0 && isUsedUp) {
-          cardStyle = 'bg-sage-50 border-2 border-sage-600 shadow-xs';
+          cardStyle = 'relative overflow-hidden bg-sage-50 border-2 border-sage-600 shadow-xs opacity-75';
         } else if (isUsedUp) {
-          cardStyle = 'bg-stone-50 border-2 border-stone-200 opacity-60 cursor-not-allowed';
+          cardStyle = 'relative overflow-hidden bg-stone-50 border-2 border-stone-300 opacity-65 cursor-not-allowed';
         }
+
+        const pickerCardSlash = isUsedUp
+          ? '<svg class="pointer-events-none absolute inset-0 w-full h-full z-10" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="100" x2="100" y2="0" stroke="#E8412C" stroke-width="2" stroke-opacity="0.45" vector-effect="non-scaling-stroke"/></svg>'
+          : '';
+        const pickerThumbSlash = isUsedUp
+          ? '<svg class="pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 100 100" aria-hidden="true"><line x1="8" y1="92" x2="92" y2="8" stroke="#E8412C" stroke-width="3.5" stroke-linecap="round" stroke-opacity="0.85" vector-effect="non-scaling-stroke"/></svg>'
+          : '';
+        const pickerImgClass = isUsedUp ? 'max-h-full max-w-full object-contain grayscale opacity-60' : 'max-h-full max-w-full object-contain';
+        const pickerTitleClass = isUsedUp
+          ? 'font-black text-sm sm:text-base leading-tight truncate line-through decoration-tomato/75 decoration-2 text-stone-500'
+          : 'font-black text-sm sm:text-base text-sage-900 leading-tight truncate';
 
         const stockBadge = isUsedUp
           ? '<span class="text-xs font-bold text-stone-500 bg-stone-200/80 px-2 py-0.5 rounded-lg whitespace-nowrap">Used up</span>'
@@ -1518,15 +1558,17 @@
         return `
           <!-- CHẠM VÀO CARD QUÀ LÀ CHỌN NGAY -->
           <div ${clickAttr} class="${cardStyle} rounded-2xl p-3 flex flex-col justify-between items-center text-center transition select-none">
+            ${pickerCardSlash}
             
             <!-- 1. HÌNH ẢNH VUÔNG RÕ NÉT -->
-            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl bg-offwhite border border-offwhite-border p-1 flex items-center justify-center relative shrink-0 pointer-events-none">
-              <img src="${item.image}" alt="${brandDisplay}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%239CAF88%22 stroke-width=%222%22><rect x=%223%22 y=%228%22 width=%2218%22 height=%224%22 rx=%221%22/><path d=%22M12 8v13%22/><path d=%22M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7%22/></svg>'" class="max-h-full max-w-full object-contain">
+            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl bg-offwhite border border-offwhite-border p-1 flex items-center justify-center relative overflow-hidden shrink-0 pointer-events-none">
+              <img src="${item.image}" alt="${brandDisplay}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%239CAF88%22 stroke-width=%222%22><rect x=%223%22 y=%228%22 width=%2218%22 height=%224%22 rx=%221%22/><path d=%22M12 8v13%22/><path d=%22M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7%22/></svg>'" class="${pickerImgClass}">
+              ${pickerThumbSlash}
             </div>
 
             <!-- 2. THƯƠNG HIỆU & QUỐC GIA -->
             <div class="mt-2 w-full pointer-events-none">
-              <h5 class="font-black text-sm sm:text-base text-sage-900 leading-tight truncate" title="${brandDisplay}">${brandDisplay}</h5>
+              <h5 class="${pickerTitleClass}" title="${brandDisplay}">${brandDisplay}</h5>
               <p class="text-xs text-sage-700 font-bold truncate">${countryDisplay}</p>
             </div>
 
