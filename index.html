@@ -79,6 +79,12 @@
     .touch-none {
       touch-action: none;
     }
+    .text-balance {
+      text-wrap: balance;
+    }
+    .text-pretty {
+      text-wrap: pretty;
+    }
   </style>
 </head>
 <body class="h-full flex flex-col justify-between overflow-hidden selection:bg-sage/30">
@@ -205,42 +211,45 @@
   </main>
 
   <!-- MODAL BOTTOM-SHEET: CHI TIẾT QUÀ KHI CLICK VÀO TỪNG CARD NHÓM QUÀ -->
-  <div id="category-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs hidden flex items-end sm:items-center justify-center p-0 sm:p-4 overscroll-contain">
-    <div class="bg-offwhite w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl border-t-4 sm:border-4 border-sage shadow-2xl max-h-[85dvh] max-h-[85vh] flex flex-col overflow-hidden">
+  <div id="category-modal" onclick="if (event.target === this) closeCategoryModal()" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs hidden flex items-end sm:items-center justify-center p-0 sm:p-4 overscroll-contain">
+    <div class="bg-offwhite w-full sm:max-w-2xl rounded-t-3xl sm:rounded-3xl border-t-4 sm:border-4 border-sage shadow-2xl max-h-[92dvh] max-h-[92vh] flex flex-col overflow-hidden">
       <!-- Sheet Header -->
-      <div id="category-modal-header" class="px-3.5 py-2.5 border-b-2 border-offwhite-border bg-white flex items-center justify-between">
-        <div class="flex items-center gap-2 min-w-0">
-          <span id="cat-modal-emoji" class="text-sage-700 flex items-center justify-center w-7 h-7 bg-sage-100 rounded-lg shrink-0">
-            <svg class="w-4 h-4 text-sage-800" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <div id="category-modal-header" class="px-4 py-3 border-b-2 border-offwhite-border bg-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="cat-modal-emoji" class="text-sage-700 flex items-center justify-center w-9 h-9 bg-sage-100 rounded-xl shrink-0">
+            <svg class="w-5 h-5 text-sage-800" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="8" width="18" height="4" rx="1"/>
               <path d="M12 8v13"/>
               <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/>
               <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>
             </svg>
           </span>
-          <div class="truncate">
-            <div class="flex items-center gap-1.5">
-              <h3 id="cat-modal-title" class="text-sm font-bold text-sage-900 leading-tight">Category Details</h3>
-              <span id="cat-modal-badge" class="px-1.5 py-0.2 rounded-full text-[10px] font-black border"></span>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h3 id="cat-modal-title" class="text-lg sm:text-xl font-black text-sage-900 leading-tight truncate">Category Details</h3>
+              <span id="cat-modal-badge" class="px-2 py-0.5 rounded-full text-xs font-black border shrink-0"></span>
             </div>
-            <p id="cat-modal-subtitle" class="text-[10px] text-sage-700 font-semibold"></p>
+            <p id="cat-modal-subtitle" class="text-xs sm:text-sm text-sage-700 font-bold truncate"></p>
           </div>
         </div>
-        <button onclick="closeCategoryModal()" class="text-sage-700 hover:text-sage-900 p-1 btn-bounce" aria-label="Close">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <button type="button" onclick="closeCategoryModal()" class="text-sage-700 hover:text-sage-900 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl hover:bg-offwhite btn-bounce shrink-0" aria-label="Close">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
           </svg>
         </button>
       </div>
 
+      <!-- Audience Filter Chips inside Category Modal -->
+      <div id="cat-modal-filters" class="hidden px-3.5 py-2 bg-offwhite border-b border-offwhite-border flex items-center gap-2 overflow-x-auto custom-scroll shrink-0"></div>
+
       <!-- Sheet Items List (Scrollable) -->
-      <div id="category-modal-items" class="p-3 space-y-2 overflow-y-auto custom-scroll flex-1">
+      <div id="category-modal-items" class="p-3.5 sm:p-4 space-y-3.5 overflow-y-auto custom-scroll flex-1 bg-offwhite">
         <!-- Render các items cụ thể có icon minh họa ảnh thật -->
       </div>
 
       <!-- Sheet Footer -->
-      <div class="bg-offwhite-dark px-3 py-2 border-t border-offwhite-border flex justify-end items-center text-xs">
-        <button onclick="closeCategoryModal()" class="px-3 py-1 bg-white border border-offwhite-border rounded-xl font-bold text-sage-900 text-xs btn-bounce">
+      <div class="bg-offwhite-dark px-4 py-2.5 border-t border-offwhite-border flex justify-end items-center">
+        <button type="button" onclick="closeCategoryModal()" class="px-5 py-2.5 bg-white border-2 border-offwhite-border rounded-xl font-extrabold text-sage-900 text-sm sm:text-base min-h-[44px] btn-bounce">
           Close
         </button>
       </div>
@@ -484,6 +493,87 @@
       { id: 54, priceValue: 220000, priceText: "~220k", brand: "amo'ya", country: "Poland", volume: "100ml", variant: "Wyciszenie Body Massage Oil", name: "amo'ya Wyciszenie Soothing Body Massage Oil (100ml)", category: "Skincare", total: 2, unit: "bottles", image: "assets/item_54.jpg" }
     ];
 
+    const CATEGORY_USE_LABELS = {
+      'Perfume': 'Mùi hương',
+      'Skincare': 'Công dụng',
+      'Powder': 'Công dụng',
+      'Foundation & Concealer': 'Công dụng',
+      'Lipstick': 'Công dụng',
+      'Chocolate': 'Hương vị'
+    };
+
+    const AUDIENCE_BADGE_CLASSES = {
+      nu: 'bg-[#fdf2f8] text-[#9d174d] border-[#fbcfe8]',
+      nam: 'bg-[#eff6ff] text-[#1e40af] border-[#bfdbfe]',
+      unisex: 'bg-[#f0fdf4] text-[#166534] border-[#bbf7d0]',
+      addon: 'bg-[#fffbeb] text-[#92400e] border-[#fde68a]'
+    };
+
+    const AUDIENCE_FILTER_OPTIONS = [
+      { key: 'nu', label: 'Nữ' },
+      { key: 'nam', label: 'Nam' },
+      { key: 'unisex', label: 'Unisex' },
+      { key: 'older', label: 'Lớn tuổi' },
+      { key: 'kids', label: 'Trẻ em' }
+    ];
+
+    const GIFT_GUIDES = {
+      1: { groupLabel: 'Tặng kèm', groupType: 'addon', tags: ['unisex', 'nam', 'older'], use: 'Socola đen 50% cacao ít ngọt, tốt cho sức khỏe.', forWho: 'Người lớn, trung niên, nam giới — lý tưởng để kèm theo mỗi phần quà chính.' },
+      2: { groupLabel: 'Tặng kèm', groupType: 'addon', tags: ['unisex', 'nu', 'kids'], use: 'Socola trắng bánh quy giòn vị caramel muối thơm béo.', forWho: 'Trẻ em, giới trẻ, nữ giới hoặc dùng làm quà kèm hạng đẹp.' },
+      3: { groupLabel: 'Tặng kèm', groupType: 'addon', tags: ['unisex', 'nu', 'kids'], use: 'Socola trắng béo thơm vị dừa.', forWho: 'Nữ giới, trẻ nhỏ và người thích vị ngọt béo.' },
+      4: { groupLabel: 'Tặng kèm', groupType: 'addon', tags: ['unisex', 'kids'], use: 'Socola trắng trộn cốm cacao giòn vui miệng.', forWho: 'Trẻ em, bạn trẻ, đồng nghiệp.' },
+      5: { groupLabel: 'Tặng kèm', groupType: 'addon', tags: ['unisex', 'kids'], use: 'Thanh lớn bánh xốp giòn phủ socola sữa thơm ngon.', forWho: 'Trẻ em, gia đình, đồng nghiệp.' },
+      6: { groupLabel: 'Tặng kèm', groupType: 'addon', tags: ['unisex', 'nam', 'kids'], use: 'Phiên bản giới hạn tạo hình xe đua F1 độc lạ, bắt mắt.', forWho: 'Bé trai, cháu nhỏ hoặc người thích xe và đua xe F1.' },
+      7: { groupLabel: 'Tặng kèm', groupType: 'addon', tags: ['unisex', 'kids'], use: 'Socola sữa truyền thống dễ ăn nhất.', forWho: 'Mọi lứa tuổi, đặc biệt là trẻ nhỏ.' },
+      8: { groupLabel: 'Tặng kèm', groupType: 'addon', tags: ['unisex', 'kids'], use: 'Socola trắng dừa ngọt dịu kiểu Bỉ.', forWho: 'Trẻ em, đồng nghiệp, người thích vị ngọt dịu.' },
+      9: { groupLabel: 'Tặng kèm', groupType: 'addon', tags: ['unisex', 'nu'], use: 'Socola vị trà xanh matcha và quả mâm xôi lạ miệng.', forWho: 'Nữ giới, bạn trẻ thích hương vị độc đáo.' },
+      10: { groupLabel: 'Tặng kèm', groupType: 'addon', tags: ['unisex', 'nu'], use: 'Socola vị khoai môn tím và dừa béo thơm lạ vị.', forWho: 'Nữ giới, bạn trẻ thích trải nghiệm vị mới.' },
+      11: { groupLabel: 'Nam', groupType: 'nam', tags: ['nam'], use: 'Bưởi, táo xanh và gỗ tuyết tùng sạch sẽ, dễ dùng đi làm.', forWho: 'Nam (20–38 tuổi): đồng nghiệp nam, bạn bè (rất dễ tặng).' },
+      12: { groupLabel: 'Nam / Unisex', groupType: 'nam', tags: ['nam', 'unisex'], use: 'Gỗ trầm và tiêu cay ấm, chững chạc.', forWho: 'Nam hoặc Unisex (25–45 tuổi): đồng nghiệp nam, quà tặng số đông.' },
+      13: { groupLabel: 'Nam / Unisex', groupType: 'unisex', tags: ['nam', 'unisex'], use: 'Nồng độ EDP mùi hiện đại, êm dịu, thư giãn và năng động.', forWho: 'Nam hoặc Unisex (18–35 tuổi): đồng nghiệp, bạn bè, em trai.' },
+      14: { groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'], use: 'Hoa cỏ ngọt nhẹ, vui tươi, phù hợp dùng hằng ngày.', forWho: 'Nữ (18–35 tuổi): đồng nghiệp nữ, quà xã giao lịch sự.' },
+      15: { groupLabel: 'Nam / Unisex', groupType: 'nam', tags: ['nam', 'unisex'], use: 'Gỗ và gia vị ấm phong cách niche Ba Lan, độ bám tỏa tốt.', forWho: 'Nam hoặc Unisex (25–45 tuổi): anh em, sếp, bạn thích mùi gỗ sang.' },
+      16: { groupLabel: 'Nữ', groupType: 'nu', tags: ['nu', 'older'], use: 'Trà xanh và cam chanh thanh mát, rất nhẹ nhàng và dễ chịu.', forWho: 'Nữ mọi lứa tuổi: mẹ, cô, dì, đồng nghiệp nữ văn phòng.' },
+      17: { groupLabel: 'Nam', groupType: 'nam', tags: ['nam'], use: 'Hương thể thao sảng khoái từ cam chanh và hoắc hương.', forWho: 'Nam (16–35 tuổi): em trai, cháu trai, bạn mê bóng đá hoặc thể thao.' },
+      18: { groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'], use: 'Hoa cam và hoa huệ trắng ngọt sang (phong cách My Way).', forWho: 'Nữ (22–40 tuổi): đồng nghiệp nữ, bạn bè, chị em họ.' },
+      19: { groupLabel: 'Nam', groupType: 'nam', tags: ['nam'], use: 'Hương biển và cam chanh mát mẻ (phong cách Acqua di Giò).', forWho: 'Nam (20–40 tuổi): đồng nghiệp, bạn bè, anh em.' },
+      20: { groupLabel: 'Nam', groupType: 'nam', tags: ['nam'], use: 'Gỗ và gia vị mạnh mẽ, nam tính.', forWho: 'Nam (22–42 tuổi): đồng nghiệp, anh em, bạn nam.' },
+      21: { groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'], use: 'Hoa nhài trắng ngọt thanh, sang trọng, bám mùi tốt.', forWho: 'Nữ VIP (22–40 tuổi): vợ, người yêu, sếp nữ, chị em ruột.' },
+      22: { groupLabel: 'Nam', groupType: 'nam', tags: ['nam'], use: 'Táo, quế và gỗ đàn hương lịch lãm, chuẩn nam công sở.', forWho: 'Nam VIP (25–45 tuổi): bố, sếp nam, anh em hoặc bạn thân.' },
+      23: { groupLabel: 'Nam', groupType: 'nam', tags: ['nam'], use: 'Hương phương Đông ấm áp, gỗ và vani nam tính, hợp buổi tối.', forWho: 'Nam VIP (25–45 tuổi): sếp, đối tác, người thân nam (chai lớn 100ml sang trọng).' },
+      24: { groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'], use: 'Cam bergamot và hoa mộc lan tươi trẻ, năng động.', forWho: 'Nữ trẻ (18–30 tuổi): em gái, bạn thân nữ, đồng nghiệp thân.' },
+      25: { groupLabel: 'Nam', groupType: 'nam', tags: ['nam'], use: 'Gỗ cay nhẹ, thảo quả cuốn hút và hiện đại.', forWho: 'Nam trẻ (20–35 tuổi): em trai, bạn nam, đồng nghiệp.' },
+      26: { groupLabel: 'Nam', groupType: 'nam', tags: ['nam'], use: 'Cam chanh và gỗ thanh mát kiểu Ý, dễ dùng hằng ngày.', forWho: 'Nam (22–40 tuổi): anh em, bạn thân, đồng nghiệp nam.' },
+      27: { groupLabel: 'Nam', groupType: 'nam', tags: ['nam', 'older'], use: 'Trầm hương (olibanum) và gỗ ấm độc lạ, hiếm gặp tại Việt Nam.', forWho: 'Nam (28–50 tuổi): người chững chạc, thích mùi gỗ trầm ấm.' },
+      28: { groupLabel: 'Nam / Unisex', groupType: 'unisex', tags: ['nam', 'unisex'], use: 'Nồng độ EDP tươi khỏe, giàu năng lượng, bám mùi ổn.', forWho: 'Nam hoặc Unisex (18–35 tuổi): đồng nghiệp, bạn trẻ năng động.' },
+      29: { groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'], use: "Hoa cỏ thanh lịch dịu nhẹ (phong cách J'adore).", forWho: 'Nữ (25–45 tuổi): chị gái, cô, đồng nghiệp nữ.' },
+      30: { groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'], use: 'Hoa hồng, champagne và gỗ ấm quyến rũ.', forWho: 'Nữ (25–40 tuổi): đồng nghiệp, chị em thích mùi sang đi tiệc.' },
+      31: { groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'], use: 'Vani đen ngọt ấm, mềm mại (hàng nội địa Hà Lan).', forWho: 'Nữ (20–35 tuổi): người thích mùi ngọt ấm dùng mùa lạnh.' },
+      32: { groupLabel: 'Nữ / Unisex', groupType: 'unisex', tags: ['nu', 'unisex'], use: 'Hương quýt chín tươi mát, tràn đầy năng lượng.', forWho: 'Nữ hoặc Unisex (18–35 tuổi): người thích mùi cam chanh thanh nhẹ.' },
+      33: { groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'], use: 'Hoa lan, chanh dây và vani ngọt dịu, nữ tính.', forWho: 'Nữ (20–35 tuổi): chị em, bạn bè, đồng nghiệp nữ.' },
+      34: { groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'], use: 'Trái cây mọng và hoa cỏ trẻ trung, nổi bật.', forWho: 'Nữ trẻ (18–30 tuổi): người thích mùi tươi tắn, đi chơi hoặc dự tiệc.' },
+      35: { groupLabel: 'Unisex', groupType: 'unisex', tags: ['unisex', 'nam', 'nu'], use: 'Cam chanh và bergamot tươi sạch, nhẹ nhàng.', forWho: 'Unisex (18–40 tuổi): cả nam và nữ đều dùng được hằng ngày.' },
+      36: { groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'], use: 'Thỏi che khuyết điểm và làm sáng quầng thâm mắt, có thành phần dưỡng ẩm.', forWho: 'Nữ (18–40 tuổi): đồng nghiệp nữ, bạn bè (dễ tặng số đông).' },
+      37: { groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'], use: 'Kem nền kiêm che khuyết điểm 2 trong 1, chất mỏng nhẹ và bám lâu.', forWho: 'Nữ (20–38 tuổi): chị em, đồng nghiệp nữ thích trang điểm nhanh gọn.' },
+      38: { groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'], use: 'Kem lót bắt sáng giúp lớp trang điểm mịn màng và bền màu hơn.', forWho: 'Nữ (20–40 tuổi) thường xuyên trang điểm.' },
+      39: { groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'], use: 'Phấn phủ nén che phủ tốt, đều màu da, tiện bỏ túi dặm lại.', forWho: 'Nữ (20–45 tuổi): đồng nghiệp nữ công sở, chị em (rất dễ tặng).' },
+      40: { groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'], use: 'Phấn bắt sáng 2 ô giúp gương mặt rạng rỡ, có tinh chất hạt lý chua dưỡng da.', forWho: 'Nữ (18–35 tuổi) thích trang điểm rạng rỡ, đi tiệc.' },
+      41: { groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'], use: 'Phấn tạo khối 2 ô giúp định hình sống mũi và gương mặt thon gọn.', forWho: 'Nữ (20–35 tuổi) hay trang điểm chỉn chu.' },
+      42: { groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'], use: 'Phấn phủ bột mịn bắt sáng nhẹ, kiềm dầu và làm mờ lỗ chân lông.', forWho: 'Nữ (20–40 tuổi) hay trang điểm, thích lớp nền căng mịn tự nhiên.' },
+      43: { groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'], use: 'Son kem lì mịn nhẹ môi, lâu trôi, dòng son rất được ưa chuộng.', forWho: 'Nữ trẻ (18–35 tuổi): em gái, bạn nữ, đồng nghiệp nữ (quà dễ tặng nhất).' },
+      44: { groupLabel: 'Unisex', groupType: 'unisex', tags: ['unisex', 'nam', 'nu', 'kids', 'older'], use: 'Sáp dưỡng đa năng chuẩn quân đội Thụy Điển: chống khô nứt môi, tay và gót chân rất hiệu quả.', forWho: 'Unisex mọi lứa tuổi (nam, nữ, trẻ em) — độc lạ, rất thiết thực mùa hanh khô.' },
+      45: { groupLabel: 'Unisex', groupType: 'unisex', tags: ['unisex', 'nam', 'nu', 'older'], use: 'Son dưỡng môi không mùi lành tính (bán tại hiệu thuốc Thụy Điển), trị nứt nẻ môi.', forWho: 'Unisex — đặc biệt hợp nam giới hoặc người nhạy cảm với mùi hương.' },
+      46: { groupLabel: 'Nữ lớn tuổi', groupType: 'nu', tags: ['nu', 'older'], use: 'Kem dưỡng ban ngày chuyên sâu chống lão hóa và nuôi dưỡng làn da tuổi 60+.', forWho: 'Phụ nữ lớn tuổi (55–60+ tuổi): mẹ, bà, cô, bác gái.' },
+      47: { groupLabel: 'Nữ / Unisex', groupType: 'unisex', tags: ['nu', 'unisex', 'older'], use: 'Mặt nạ ngủ chứa Ceramide phục hồi hàng rào bảo vệ da và dưỡng ẩm ban đêm.', forWho: 'Nữ hoặc Unisex (25–50 tuổi): người da khô, hay thức khuya.' },
+      48: { groupLabel: 'Nữ', groupType: 'nu', tags: ['nu', 'older'], use: 'Serum collagen đậm đặc giúp săn chắc da, cấp ẩm sâu và giảm nếp nhăn.', forWho: 'Nữ (30–55 tuổi): mẹ, chị gái, sếp nữ (chống lão hóa cao cấp).' },
+      49: { groupLabel: 'Nữ / Unisex', groupType: 'unisex', tags: ['nu', 'unisex'], use: 'Kem dưỡng chiết xuất bơ giúp làm dịu, cấp ẩm sâu và giảm khô kích ứng.', forWho: 'Nữ hoặc Unisex (18–40 tuổi): người có làn da khô hoặc nhạy cảm.' },
+      50: { groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'], use: 'Hoa nhài ngọt dịu, nữ tính, chai lớn 100ml bắt mắt.', forWho: 'Nữ (20–40 tuổi): chị em, đồng nghiệp nữ.' },
+      51: { groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'], use: 'Hoa cỏ trái cây thanh mát, dễ dùng hằng ngày.', forWho: 'Nữ (20–40 tuổi): chị em, đồng nghiệp nữ.' },
+      52: { groupLabel: 'Unisex', groupType: 'unisex', tags: ['unisex', 'nam', 'nu', 'kids'], use: 'Thanh lăn chống nắng SPF 50+ cho vùng nhạy cảm (mặt, môi, quanh mắt, sẹo), nhỏ gọn tiện mang.', forWho: 'Unisex mọi lứa tuổi (kể cả nam, trẻ nhỏ, người hay ra nắng) — cực kỳ dễ tặng.' },
+      53: { groupLabel: 'Nữ', groupType: 'nu', tags: ['nu', 'older'], use: 'Serum làm đầy rãnh nhăn, tăng độ đàn hồi và giúp bề mặt da mịn màng.', forWho: 'Nữ (30–55 tuổi): mẹ, cô, chị em, đồng nghiệp nữ.' },
+      54: { groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'], use: 'Dầu massage toàn thân dưỡng mềm mịn da, hương thơm thư giãn giúp giảm căng thẳng.', forWho: 'Nữ (22–50 tuổi): vợ, chị em, bạn nữ thích chăm sóc cơ thể.' }
+    };
+
     // CẤU HÌNH CÁC NHÓM QUÀ ĐÃ ĐƯỢC XẾP THEO GIÁ TIỀN TỪ CAO XUỐNG THẤP
     const CATEGORY_META = {
       "Perfume": {
@@ -606,6 +696,41 @@
 
     function escapeHtml(str) {
       return (str || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    function escapeHtmlText(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    const COMPOUND_WORDS_VI = [
+      'nước hoa', 'Nước hoa', 'dưỡng da', 'Dưỡng da', 'son môi', 'Son môi',
+      'son dưỡng', 'Son dưỡng', 'chống nắng', 'Chống nắng', 'tặng kèm', 'Tặng kèm',
+      'đồng nghiệp', 'Đồng nghiệp', 'trẻ em', 'Trẻ em', 'trẻ nhỏ', 'Trẻ nhỏ',
+      'nam giới', 'Nam giới', 'nữ giới', 'Nữ giới', 'hằng ngày', 'Hằng ngày',
+      'lão hóa', 'Lão hóa', 'trang điểm', 'Trang điểm', 'khuyết điểm', 'Khuyết điểm',
+      'người lớn', 'Người lớn', 'lớn tuổi', 'Lớn tuổi', 'bạn bè', 'Bạn bè',
+      'anh em', 'Anh em', 'chị em', 'Chị em', 'sức khỏe', 'Sức khỏe',
+      'lứa tuổi', 'Lứa tuổi', 'công sở', 'Công sở', 'buổi tối', 'Buổi tối',
+      'tự nhiên', 'Tự nhiên', 'nhạy cảm', 'Nhạy cảm', 'Ba Lan', 'Thụy Điển',
+      'Việt Nam', 'Hà Lan', 'xe đua', 'Xe đua', 'bắt sáng', 'Bắt sáng'
+    ];
+
+    function preventWidow(text) {
+      let result = String(text || '').trim();
+      for (const word of COMPOUND_WORDS_VI) {
+        if (result.includes(word)) {
+          result = result.split(word).join(word.replace(/ /g, '\u00A0'));
+        }
+      }
+      const lastSpace = result.lastIndexOf(' ');
+      if (lastSpace > 0) {
+        result = result.slice(0, lastSpace) + '\u00A0' + result.slice(lastSpace + 1);
+      }
+      return result;
     }
 
     function saveData() {
@@ -767,12 +892,99 @@
       }).join('');
     }
 
-    // MỞ MODAL XEM CHI TIẾT TỪNG MÓN CỦA NHÓM QUÀ KHI CLICK CARD
-    function openCategoryModal(catName) {
-      const meta = CATEGORY_META[catName];
-      if (!meta) return;
+    let currentCategoryModalName = null;
+    let currentCategoryModalAudience = 'all';
 
-      // Sắp xếp các sản phẩm trong card theo thứ tự giá từ cao xuống thấp
+    function renderStockItemCard(item, { assigned = 0, recList = [] } = {}) {
+      const remain = Math.max(0, item.total - assigned);
+      const percent = item.total > 0 ? Math.min(100, Math.round((assigned / item.total) * 100)) : 0;
+
+      let remainBadge = 'bg-sage-100 text-sage-800 border-sage-300';
+      if (remain === 0) remainBadge = 'bg-stone-200 text-stone-600 border-stone-300';
+      else if (remain <= 1) remainBadge = 'bg-tomato-light text-tomato border-tomato/30';
+
+      const guide = GIFT_GUIDES[item.id];
+      const useLabel = CATEGORY_USE_LABELS[item.category] || 'Đặc điểm';
+      const audienceClass = guide ? (AUDIENCE_BADGE_CLASSES[guide.groupType] || AUDIENCE_BADGE_CLASSES.unisex) : '';
+
+      const guideHtml = guide ? `
+        <div class="bg-offwhite/70 border border-offwhite-border rounded-xl p-3 space-y-1.5">
+          <p class="text-base leading-relaxed text-pretty m-0">
+            <span class="font-extrabold text-sage-900 whitespace-nowrap">${escapeHtmlText(useLabel)}:&nbsp;</span>
+            <span class="font-medium text-sage-800">${escapeHtmlText(preventWidow(guide.use))}</span>
+          </p>
+          <p class="text-base leading-relaxed text-pretty m-0">
+            <span class="font-extrabold text-sage-900 whitespace-nowrap">Nên&nbsp;tặng:&nbsp;</span>
+            <span class="font-semibold text-sage-900">${escapeHtmlText(preventWidow(guide.forWho))}</span>
+          </p>
+        </div>
+      ` : '';
+
+      const recText = recList.length > 0 ? `
+        <div class="text-sm text-sage-700 flex items-center gap-1.5 flex-wrap pt-0.5">
+          <span class="font-extrabold text-sage-900 inline-flex items-center gap-1 whitespace-nowrap">
+            <svg class="w-4 h-4 text-sage-800 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+            </svg>
+            Assigned:
+          </span>
+          <span class="font-semibold text-sage-800">${recList.map(r => escapeHtmlText(r)).join(', ')}</span>
+        </div>
+      ` : '';
+
+      const displayVariant = item.variant || item.name;
+      const audienceChip = guide
+        ? `<span class="px-2.5 py-0.5 rounded-lg border text-sm font-extrabold whitespace-nowrap ${audienceClass}">${escapeHtmlText(guide.groupLabel)}</span>`
+        : '';
+
+      return `
+        <div class="bg-white border-2 border-offwhite-border rounded-2xl p-3.5 sm:p-4 shadow-xs space-y-3">
+          <div class="flex items-start gap-3.5">
+            <div class="shrink-0">
+              <img src="${item.image}" alt="${escapeHtml(item.name)}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%239CAF88%22 stroke-width=%222%22><rect x=%223%22 y=%228%22 width=%2218%22 height=%224%22 rx=%221%22/><path d=%22M12 8v13%22/><path d=%22M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7%22/></svg>'" class="w-20 h-20 sm:w-24 sm:h-24 object-contain rounded-2xl border border-offwhite-border p-1 bg-white shadow-2xs">
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <div class="flex items-baseline flex-wrap gap-x-1.5 gap-y-0.5">
+                <span class="font-black text-lg sm:text-xl text-sage-900 leading-tight">${escapeHtmlText(item.brand || 'Item')}</span>
+                ${item.country ? `<span class="text-sm text-sage-700 font-bold whitespace-nowrap">(${escapeHtmlText(item.country)})</span>` : ''}
+              </div>
+              <div class="text-base font-bold text-sage-800 leading-snug mt-0.5 text-balance">${escapeHtmlText(preventWidow(displayVariant))}</div>
+
+              <div class="flex flex-wrap items-center gap-1.5 mt-2">
+                <span class="px-2.5 py-0.5 rounded-lg border border-offwhite-border text-sm font-bold bg-offwhite text-sage-800 whitespace-nowrap">${escapeHtmlText(item.volume)}</span>
+                <span class="px-2.5 py-0.5 rounded-lg border border-sage-300 text-sm font-black bg-sage-100 text-sage-900 whitespace-nowrap">${escapeHtmlText(item.priceText)}</span>
+                <span class="px-2.5 py-0.5 rounded-lg border text-sm font-extrabold whitespace-nowrap ${remainBadge}">${remain}/${item.total} left</span>
+                ${audienceChip}
+              </div>
+            </div>
+          </div>
+
+          ${guideHtml}
+
+          <div class="space-y-1.5">
+            <div class="w-full bg-offwhite-dark h-2 rounded-full overflow-hidden">
+              <div class="bg-sage h-full rounded-full transition-all duration-300" style="width: ${percent}%"></div>
+            </div>
+            <div class="flex items-center justify-between text-sm text-sage-700 font-bold">
+              <span>Total: ${item.total} ${escapeHtmlText(item.unit)}</span>
+              ${assigned > 0 ? `<span class="text-sage-900">Assigned: ${assigned}</span>` : ''}
+            </div>
+            ${recText}
+          </div>
+        </div>
+      `;
+    }
+
+    function setCategoryModalAudience(audKey) {
+      currentCategoryModalAudience = audKey;
+      renderCategoryModalItems();
+    }
+
+    function renderCategoryModalItems() {
+      const catName = currentCategoryModalName;
+      if (!catName) return;
+
       const allItems = inventory
         .filter(i => i.category === catName)
         .sort((a, b) => (b.priceValue || 0) - (a.priceValue || 0));
@@ -789,6 +1001,72 @@
         });
       });
 
+      // Render các chip lọc đối tượng nếu nhóm quà có từ 2 nhóm đối tượng trở lên
+      const filterBar = document.getElementById('cat-modal-filters');
+      const availableOptions = AUDIENCE_FILTER_OPTIONS.filter(opt =>
+        allItems.some(item => {
+          const g = GIFT_GUIDES[item.id];
+          return g && g.tags && g.tags.includes(opt.key);
+        })
+      );
+
+      if (availableOptions.length > 1) {
+        const pills = [{ key: 'all', label: 'Tất cả' }, ...availableOptions];
+        filterBar.innerHTML = pills.map(opt => {
+          const isActive = currentCategoryModalAudience === opt.key;
+          const cls = isActive
+            ? 'bg-sage-900 text-white border-sage-900'
+            : 'bg-white text-sage-900 border-offwhite-border hover:border-sage';
+          return `<button type="button" onclick="setCategoryModalAudience('${opt.key}')" class="min-h-[38px] px-3.5 py-1.5 rounded-full border-2 text-sm font-bold whitespace-nowrap shrink-0 btn-bounce transition ${cls}">${escapeHtmlText(opt.label)}</button>`;
+        }).join('');
+        filterBar.classList.remove('hidden');
+      } else {
+        filterBar.innerHTML = '';
+        filterBar.classList.add('hidden');
+      }
+
+      const filteredItems = currentCategoryModalAudience === 'all'
+        ? allItems
+        : allItems.filter(item => {
+            const g = GIFT_GUIDES[item.id];
+            return g && g.tags && g.tags.includes(currentCategoryModalAudience);
+          });
+
+      const itemsContainer = document.getElementById('category-modal-items');
+      if (filteredItems.length === 0) {
+        itemsContainer.innerHTML = '<div class="bg-white border-2 border-dashed border-offwhite-border rounded-2xl p-6 text-center text-base font-bold text-sage-700">Không có sản phẩm phù hợp với bộ lọc này.</div>';
+        return;
+      }
+
+      itemsContainer.innerHTML = filteredItems.map(item =>
+        renderStockItemCard(item, {
+          assigned: assignedMap[item.id] || 0,
+          recList: assignedRecipientsMap[item.id] || []
+        })
+      ).join('');
+    }
+
+    // MỞ MODAL XEM CHI TIẾT TỪNG MÓN CỦA NHÓM QUÀ KHI CLICK CARD
+    function openCategoryModal(catName) {
+      const meta = CATEGORY_META[catName];
+      if (!meta) return;
+
+      currentCategoryModalName = catName;
+      currentCategoryModalAudience = 'all';
+
+      const allItems = inventory
+        .filter(i => i.category === catName)
+        .sort((a, b) => (b.priceValue || 0) - (a.priceValue || 0));
+
+      const assignedMap = {};
+      recipients.forEach(r => {
+        (r.items || []).forEach(it => {
+          const gId = it.giftId;
+          const qty = parseInt(it.qty) || 0;
+          assignedMap[gId] = (assignedMap[gId] || 0) + qty;
+        });
+      });
+
       const totalItemsCount = allItems.reduce((sum, i) => sum + i.total, 0);
       const totalAssignedCount = allItems.reduce((sum, i) => sum + (assignedMap[i.id] || 0), 0);
       const totalRemainCount = Math.max(0, totalItemsCount - totalAssignedCount);
@@ -797,76 +1075,16 @@
       const isAddon = ADDON_CATEGORIES.has(catName);
       document.getElementById('cat-modal-title').innerText = catName;
       document.getElementById('cat-modal-badge').innerText = meta.rankBadge;
-      document.getElementById('cat-modal-badge').className = 'px-1.5 py-0.2 rounded-full text-[10px] font-black bg-sage-100 text-sage-900 border border-sage-300';
+      document.getElementById('cat-modal-badge').className = 'px-2 py-0.5 rounded-full text-xs font-black bg-sage-100 text-sage-900 border border-sage-300 shrink-0';
       document.getElementById('cat-modal-subtitle').innerText = isAddon
         ? `${allItems.length} types · Add-on gift (${totalRemainCount}/${totalItemsCount} left)`
         : `${allItems.length} types · ${totalItemsCount} products (${totalRemainCount} left)`;
 
       const headerEl = document.getElementById('category-modal-header');
-      headerEl.className = 'px-3.5 py-2.5 border-b-2 border-offwhite-border bg-white flex items-center justify-between';
+      headerEl.className = 'px-4 py-3 border-b-2 border-offwhite-border bg-white flex items-center justify-between';
 
-      // Render danh sách các items cụ thể với hình ảnh icon chuẩn
-      const itemsContainer = document.getElementById('category-modal-items');
-      itemsContainer.innerHTML = allItems.map(item => {
-        const assigned = assignedMap[item.id] || 0;
-        const remain = Math.max(0, item.total - assigned);
-        const percent = Math.min(100, Math.round((assigned / item.total) * 100));
-
-        let remainBadge = 'bg-sage-100 text-sage-800 border-sage-300';
-        if (remain === 0) remainBadge = 'bg-stone-200 text-stone-600 border-stone-300';
-        else if (remain <= 1) remainBadge = 'bg-tomato-light text-tomato border-tomato/30';
-
-        const recList = assignedRecipientsMap[item.id] || [];
-        const recText = recList.length > 0 ? `
-          <div class="text-[9px] text-sage-700 mt-1 flex items-center gap-1 flex-wrap">
-            <span class="font-bold text-sage-900 inline-flex items-center gap-0.5">
-              <svg class="w-3 h-3 text-sage-800" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
-              </svg>
-              Assigned:
-            </span>
-            <span class="truncate max-w-[200px]">${recList.join(', ')}</span>
-          </div>
-        ` : '';
-
-        return `
-          <div class="bg-white border-2 border-offwhite-border rounded-2xl p-2 shadow-xs flex items-center gap-2.5">
-            <!-- HÌNH ẢNH ICON SẢN PHẨM -->
-            <div class="shrink-0">
-              <img src="${item.image}" alt="${item.name}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%239CAF88%22 stroke-width=%222%22><rect x=%223%22 y=%228%22 width=%2218%22 height=%224%22 rx=%221%22/><path d=%22M12 8v13%22/><path d=%22M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7%22/></svg>'" class="w-14 h-14 object-contain rounded-xl border border-offwhite-border p-0.5 bg-offwhite shadow-2xs">
-            </div>
-            
-            <!-- THÔNG TIN QUÀ: THƯƠNG HIỆU, QUỐC GIA, DUNG TÍCH, GIÁ VÀ TỒN KHO -->
-            <div class="flex-1 min-w-0">
-              <div class="flex items-start justify-between gap-1.5">
-                <div class="min-w-0 flex-1">
-                  <div class="flex items-baseline gap-1.5 truncate">
-                    <span class="font-black text-sm text-sage-900">${item.brand || 'Item'}</span>
-                    <span class="text-xs text-sage-700 font-bold">${item.country ? `(${item.country})` : ''}</span>
-                  </div>
-                </div>
-                <div class="flex items-center gap-1 shrink-0">
-                  <span class="px-2 py-0.5 rounded-lg border border-offwhite-border text-xs font-bold bg-offwhite text-sage-800 whitespace-nowrap">${item.volume}</span>
-                  <span class="px-2 py-0.5 rounded-lg border border-sage-300 text-xs font-black bg-sage-100 text-sage-900 whitespace-nowrap">${item.priceText}</span>
-                  <span class="px-2 py-0.5 rounded-lg border text-xs font-bold whitespace-nowrap ${remainBadge}">${remain}/${item.total} left</span>
-                </div>
-              </div>
-
-              <!-- Thanh tiến độ phân chia -->
-              <div class="w-full bg-offwhite-dark h-1.5 rounded-full mt-1.5 overflow-hidden">
-                <div class="bg-sage h-full rounded-full transition-all duration-300" style="width: ${percent}%"></div>
-              </div>
-
-              <div class="flex items-center justify-between text-xs text-sage-700 mt-1.5 font-semibold">
-                <span>Total ${item.total} ${item.unit}</span>
-              </div>
-
-              ${recText}
-            </div>
-          </div>
-        `;
-      }).join('');
-
+      renderCategoryModalItems();
+      document.getElementById('category-modal-items').scrollTop = 0;
       document.getElementById('category-modal').classList.remove('hidden');
     }
 
@@ -1056,9 +1274,13 @@
       const category = document.getElementById('category-filter')?.value || 'all';
 
       const assignedMap = {};
+      const assignedRecipientsMap = {};
       recipients.forEach(r => {
         (r.items || []).forEach(it => {
-          assignedMap[it.giftId] = (assignedMap[it.giftId] || 0) + (parseInt(it.qty) || 0);
+          const qty = parseInt(it.qty) || 0;
+          assignedMap[it.giftId] = (assignedMap[it.giftId] || 0) + qty;
+          if (!assignedRecipientsMap[it.giftId]) assignedRecipientsMap[it.giftId] = [];
+          assignedRecipientsMap[it.giftId].push(`${r.name} (${qty})`);
         });
       });
 
@@ -1072,49 +1294,12 @@
         return (b.priceValue || 0) - (a.priceValue || 0);
       });
 
-      listEl.innerHTML = items.map(item => {
-        const assigned = assignedMap[item.id] || 0;
-        const remain = Math.max(0, item.total - assigned);
-        const percent = Math.min(100, Math.round((assigned / item.total) * 100));
-
-        let remainBadge = 'bg-sage-100 text-sage-800 border-sage-300';
-        if (remain === 0) remainBadge = 'bg-stone-200 text-stone-600 border-stone-300';
-        else if (remain <= 1) remainBadge = 'bg-tomato-light text-tomato border-tomato/30';
-
-        return `
-          <div class="bg-white border-2 border-offwhite-border rounded-2xl p-3 shadow-2xs flex items-center gap-3 transition hover:border-sage">
-            <!-- Icon hình ảnh sản phẩm chuẩn -->
-            <div class="shrink-0">
-              <img src="${item.image}" alt="${item.name}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%239CAF88%22 stroke-width=%222%22><rect x=%223%22 y=%228%22 width=%2218%22 height=%224%22 rx=%221%22/><path d=%22M12 8v13%22/><path d=%22M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7%22/></svg>'" class="w-14 h-14 object-contain rounded-xl border border-offwhite-border p-1 bg-offwhite shadow-2xs">
-            </div>
-            
-            <div class="flex-1 min-w-0">
-              <div class="flex items-start justify-between gap-1.5 text-xs">
-                <div class="truncate flex-1 min-w-0">
-                  <div class="flex items-baseline gap-1">
-                    <span class="font-black text-sm text-sage-900">${item.brand || item.name}</span>
-                    <span class="text-xs text-sage-700 font-bold">${item.country ? `(${item.country})` : ''}</span>
-                  </div>
-                  <h5 class="font-bold text-sage-800 text-xs leading-snug truncate mt-0.5">${item.variant || item.name}</h5>
-                </div>
-                <div class="flex items-center gap-1 shrink-0">
-                  <span class="px-2 py-0.5 rounded-lg border border-offwhite-border text-xs font-bold bg-offwhite text-sage-800">${item.priceText}</span>
-                  <span class="px-2 py-0.5 rounded-lg border text-xs font-extrabold ${remainBadge}">
-                    ${remain}/${item.total} left
-                  </span>
-                </div>
-              </div>
-              <div class="w-full bg-offwhite-dark h-2 rounded-full mt-2 overflow-hidden">
-                <div class="bg-sage h-full rounded-full transition-all duration-300" style="width: ${percent}%"></div>
-              </div>
-              <div class="flex justify-between text-xs text-sage-700 mt-1.5 font-semibold">
-                <span>Assigned: ${assigned} ${item.unit}</span>
-                <span>Total: ${item.total} ${item.unit}</span>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
+      listEl.innerHTML = items.map(item =>
+        renderStockItemCard(item, {
+          assigned: assignedMap[item.id] || 0,
+          recList: assignedRecipientsMap[item.id] || []
+        })
+      ).join('');
     }
 
     let pendingPreselectedGiftId = null;
