@@ -280,6 +280,25 @@
         <div id="rec-detail-items" class="space-y-2">
           <!-- Danh sách quà chi tiết -->
         </div>
+
+        <!-- Dòng nhập quà tặng thêm ngoài danh sách -->
+        <div class="bg-white border-2 border-offwhite-border rounded-2xl p-3 space-y-2 shadow-2xs">
+          <div class="flex items-center justify-between gap-2">
+            <label for="rec-detail-extra-gift" class="text-sm font-black text-sage-900 whitespace-nowrap">
+              Quà&nbsp;tặng&nbsp;thêm (ngoài&nbsp;danh&nbsp;sách)
+            </label>
+            <span id="rec-detail-extra-saved" class="text-xs font-bold text-[#3B6225] opacity-0 transition-opacity duration-200 whitespace-nowrap">Đã&nbsp;lưu</span>
+          </div>
+          <input
+            type="text"
+            id="rec-detail-extra-gift"
+            oninput="handleExtraGiftInput(this.value)"
+            onblur="renderRecipients()"
+            autocomplete="off"
+            placeholder="Nhập quà mua thêm ngoài danh sách..."
+            class="w-full bg-offwhite border-2 border-offwhite-border focus:border-sage focus:bg-white rounded-xl px-3 py-2.5 text-base font-bold text-sage-900 placeholder-sage-700/50 focus:outline-none min-h-[44px]"
+          >
+        </div>
       </div>
 
       <!-- Footer -->
@@ -1143,7 +1162,9 @@
       const searchKeyword = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
 
       let filtered = recipients.filter(r => {
-        const matchName = r.name.toLowerCase().includes(searchKeyword) || (r.note && r.note.toLowerCase().includes(searchKeyword));
+        const matchName = r.name.toLowerCase().includes(searchKeyword) ||
+          (r.note && r.note.toLowerCase().includes(searchKeyword)) ||
+          (r.extraGift && r.extraGift.toLowerCase().includes(searchKeyword));
         if (!matchName) return false;
 
         if (currentFilter === 'all') return true;
@@ -1158,8 +1179,9 @@
       const tilesHtml = filtered.map(r => {
         const items = r.items || [];
         const totalItems = items.reduce((sum, i) => sum + (parseInt(i.qty) || 0), 0);
+        const hasExtraGift = !!(r.extraGift && r.extraGift.trim());
         const isGifted = items.length > 0 && items.every(it => it.status === 'gifted');
-        const isEmpty = items.length === 0;
+        const isEmpty = items.length === 0 && !hasExtraGift;
 
         let cardColor = 'bg-tomato-light border-2 border-tomato/50 hover:border-tomato';
         let nameColor = 'text-sage-900';
@@ -1177,7 +1199,7 @@
         return `
           <div onclick="openRecipientDetailModal('${r.id}')" class="h-[60px] cursor-pointer ${cardColor} rounded-xl px-2 py-1.5 flex flex-col items-center justify-center text-center shadow-xs btn-bounce active:scale-95 transition select-none">
             <h4 class="font-black text-sm sm:text-base ${nameColor} leading-tight whitespace-nowrap truncate w-full">${r.name}</h4>
-            <div class="mt-0.5 text-xs sm:text-sm font-extrabold ${countColor} leading-tight whitespace-nowrap">${totalItems} ${totalItems === 1 ? 'gift' : 'gifts'}</div>
+            <div class="mt-0.5 text-xs sm:text-sm font-extrabold ${countColor} leading-tight whitespace-nowrap">${totalItems} ${totalItems === 1 ? 'gift' : 'gifts'}${hasExtraGift ? ' +' : ''}</div>
           </div>
         `;
       }).join('');
@@ -1186,6 +1208,27 @@
     }
 
     let currentDetailRecipientId = null;
+    let extraGiftSaveFeedbackTimer = null;
+
+    function handleExtraGiftInput(val) {
+      if (!currentDetailRecipientId) return;
+      const rec = recipients.find(r => r.id === currentDetailRecipientId);
+      if (!rec) return;
+
+      rec.extraGift = val;
+      localStorage.setItem('poland_gifts_recipients', JSON.stringify(recipients));
+
+      const savedEl = document.getElementById('rec-detail-extra-saved');
+      if (savedEl) {
+        savedEl.classList.remove('opacity-0');
+        savedEl.classList.add('opacity-100');
+        clearTimeout(extraGiftSaveFeedbackTimer);
+        extraGiftSaveFeedbackTimer = setTimeout(() => {
+          savedEl.classList.remove('opacity-100');
+          savedEl.classList.add('opacity-0');
+        }, 1200);
+      }
+    }
 
     function openRecipientDetailModal(id) {
       const rec = recipients.find(r => r.id === id);
@@ -1200,6 +1243,14 @@
       if (nameEl) nameEl.innerText = rec.name;
       const countEl = document.getElementById('rec-detail-count');
       if (countEl) countEl.innerText = `${totalItems} ${totalItems === 1 ? 'gift' : 'gifts'}`;
+
+      const extraInput = document.getElementById('rec-detail-extra-gift');
+      if (extraInput) extraInput.value = rec.extraGift || '';
+      const extraSaved = document.getElementById('rec-detail-extra-saved');
+      if (extraSaved) {
+        extraSaved.classList.remove('opacity-100');
+        extraSaved.classList.add('opacity-0');
+      }
 
       const toggleBtn = document.getElementById('rec-detail-toggle-btn');
       if (toggleBtn) {
@@ -1256,9 +1307,13 @@
     }
 
     function closeRecipientDetailModal() {
+      if (document.activeElement && typeof document.activeElement.blur === 'function') {
+        document.activeElement.blur();
+      }
       const modal = document.getElementById('recipient-detail-modal');
       if (modal) modal.classList.add('hidden');
       currentDetailRecipientId = null;
+      renderRecipients();
     }
 
     function toggleRecipientGiftedStatus(id) {
@@ -1873,14 +1928,21 @@
       if (editingRecipientId) {
         const idx = recipients.findIndex(r => r.id === editingRecipientId);
         if (idx !== -1) {
-          recipients[idx] = { id: editingRecipientId, name, note, items };
+          recipients[idx] = {
+            id: editingRecipientId,
+            name,
+            note,
+            items,
+            extraGift: recipients[idx].extraGift || ''
+          };
         }
       } else {
         recipients.push({
           id: 'rec-' + Date.now(),
           name,
           note,
-          items
+          items,
+          extraGift: ''
         });
       }
 
