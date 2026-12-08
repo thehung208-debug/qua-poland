@@ -189,10 +189,10 @@
       </div>
     </section>
 
-    <!-- TAB 3: KHO QUÀ TỔNG HỢP (54 LOẠI) -->
+    <!-- TAB 3: KHO QUÀ TỔNG HỢP (55 LOẠI) -->
     <section id="tab-inventory" class="hidden flex-1 flex flex-col overflow-hidden space-y-2">
       <div class="flex items-center justify-between shrink-0">
-        <span class="text-[11px] font-bold text-sage-900">Detailed inventory (105 main + 64 add-on):</span>
+        <span class="text-[11px] font-bold text-sage-900">Detailed inventory (105 main + 84 add-on):</span>
         <select id="category-filter" onchange="renderInventory()" class="bg-white border-2 border-offwhite-border rounded-xl px-2 py-0.5 text-[11px] font-bold text-sage-900 focus:outline-none focus:border-sage">
           <option value="all">All categories</option>
           <option value="Perfume">Perfume (51)</option>
@@ -200,7 +200,7 @@
           <option value="Powder">Powder (12)</option>
           <option value="Foundation & Concealer">Foundation & Concealer (13)</option>
           <option value="Lipstick">Lipstick (13)</option>
-          <option value="Chocolate">Chocolate (Add-on · 64)</option>
+          <option value="Chocolate">Chocolate (Add-on · 84)</option>
         </select>
       </div>
       <div id="inventory-list" class="flex-1 overflow-y-auto custom-scroll space-y-2 pr-0.5">
@@ -443,9 +443,9 @@
 
   <!-- JAVASCRIPT LOGIC -->
   <script>
-    // DỮ LIỆU KHO QUÀ GỐC (44 loại chính: 105 items + 10 loại Chocolate tặng kèm: 64 items) ĐẦY ĐỦ THƯƠNG HIỆU, QUỐC GIA, DUNG TÍCH, GIÁ VÀ HÌNH ẢNH
+    // DỮ LIỆU KHO QUÀ GỐC (44 loại chính: 105 items + 11 loại Chocolate tặng kèm: 84 items) ĐẦY ĐỦ THƯƠNG HIỆU, QUỐC GIA, DUNG TÍCH, GIÁ VÀ HÌNH ẢNH
     const INITIAL_INVENTORY = [
-      // Chocolate - Hàng tặng kèm, không tính vào tồn kho chính (10 loại - 64 items)
+      // Chocolate - Hàng tặng kèm, không tính vào tồn kho chính (11 loại - 84 items)
       { id: 1, priceValue: 48000, priceText: "~48k", brand: "Biedronka", country: "Poland", volume: "100g", variant: "50% Dark Chocolate", name: "Biedronka 50% Dark Chocolate (Czekolada deserowa)", category: "Chocolate", total: 28, unit: "bars", image: "assets/item_1.jpg" },
       { id: 2, priceValue: 110000, priceText: "~110k", brand: "Hershey's", country: "USA", volume: "90g", variant: "Cookies 'N' Creme Caramel", name: "Hershey's Cookies 'N' Creme Caramel Chocolate", category: "Chocolate", total: 12, unit: "bars", image: "assets/item_2.jpg" },
       { id: 3, priceValue: 65000, priceText: "~65k", brand: "Meltie", country: "Poland", volume: "100g", variant: "White Coconut Chocolate", name: "Meltie White Coconut Chocolate", category: "Chocolate", total: 5, unit: "bars", image: "assets/item_3.jpg" },
@@ -456,6 +456,7 @@
       { id: 8, priceValue: 55000, priceText: "~55k", brand: "Biedronka", country: "Poland", volume: "100g", variant: "White Coconut Chocolate", name: "Biedronka White Coconut Chocolate", category: "Chocolate", total: 2, unit: "bars", image: "assets/item_8.jpg" },
       { id: 9, priceValue: 75000, priceText: "~75k", brand: "Meltie", country: "Poland", volume: "100g", variant: "Raspberry Matcha Chocolate", name: "Meltie Raspberry Matcha Chocolate", category: "Chocolate", total: 2, unit: "bars", image: "assets/item_9.jpg" },
       { id: 10, priceValue: 75000, priceText: "~75k", brand: "Delica Dore", country: "Poland", volume: "100g", variant: "Ube Coconut Chocolate", name: "Delica Dore Style Ube Coconut Chocolate", category: "Chocolate", total: 2, unit: "bars", image: "assets/item_10.jpg" },
+      { id: 55, priceValue: 65000, priceText: "~65k", brand: "Milka", country: "Switzerland / EU", volume: "100g", variant: "Alpine Milk Chocolate", name: "Milka Chocolate (100g)", category: "Chocolate", total: 20, unit: "bars", image: "assets/item_55.jpg" },
 
       // Nước hoa (27 loại - 51 items)
       { id: 11, priceValue: 380000, priceText: "~380k", brand: "Mexx", country: "Netherlands", volume: "30ml", variant: "Whenever Wherever For Him EDT", name: "Mexx Whenever Wherever For Him EDT (30ml)", category: "Perfume", total: 4, unit: "bottles", image: "assets/item_11.jpg" },
@@ -590,7 +591,8 @@
       51: { groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'], use: 'Hoa cỏ trái cây thanh mát, dễ dùng hằng ngày.', forWho: 'Nữ (20–40 tuổi): chị em, đồng nghiệp nữ.' },
       52: { groupLabel: 'Unisex', groupType: 'unisex', tags: ['unisex', 'nam', 'nu', 'kids'], use: 'Thanh lăn chống nắng SPF 50+ cho vùng nhạy cảm (mặt, môi, quanh mắt, sẹo), nhỏ gọn tiện mang.', forWho: 'Unisex mọi lứa tuổi (kể cả nam, trẻ nhỏ, người hay ra nắng) — cực kỳ dễ tặng.' },
       53: { groupLabel: 'Nữ', groupType: 'nu', tags: ['nu', 'older'], use: 'Serum làm đầy rãnh nhăn, tăng độ đàn hồi và giúp bề mặt da mịn màng.', forWho: 'Nữ (30–55 tuổi): mẹ, cô, chị em, đồng nghiệp nữ.' },
-      54: { groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'], use: 'Dầu massage toàn thân dưỡng mềm mịn da, hương thơm thư giãn giúp giảm căng thẳng.', forWho: 'Nữ (22–50 tuổi): vợ, chị em, bạn nữ thích chăm sóc cơ thể.' }
+      54: { groupLabel: 'Nữ', groupType: 'nu', tags: ['nu'], use: 'Dầu massage toàn thân dưỡng mềm mịn da, hương thơm thư giãn giúp giảm căng thẳng.', forWho: 'Nữ (22–50 tuổi): vợ, chị em, bạn nữ thích chăm sóc cơ thể.' },
+      55: { groupLabel: 'Tặng kèm', groupType: 'addon', tags: ['unisex', 'kids'], use: 'Socola sữa Alpine thương hiệu Milka nổi tiếng châu Âu, béo mịn dễ ăn (ghi tạm).', forWho: 'Mọi lứa tuổi, trẻ em, đồng nghiệp — dùng tặng kèm các phần quà chính.' }
     };
 
     // CẤU HÌNH CÁC NHÓM QUÀ ĐÃ ĐƯỢC XẾP THEO GIÁ TIỀN TỪ CAO XUỐNG THẤP
@@ -693,7 +695,7 @@
       "Chocolate"
     ];
 
-    const INVENTORY_VERSION = 'v3_nov26_batch_169';
+    const INVENTORY_VERSION = 'v4_dec08_batch_189';
     if (localStorage.getItem('poland_gifts_inv_ver') !== INVENTORY_VERSION) {
       localStorage.removeItem('poland_gifts_inventory');
       localStorage.setItem('poland_gifts_inv_ver', INVENTORY_VERSION);
